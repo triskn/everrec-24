@@ -10,6 +10,8 @@ python3 -B -m unittest discover -s tests -v
 
 Tests create temporary synthetic records. They exercise the unpaired Mac bridge, argument checks, time limits, access control, template versioning, a notes-only sender and receiver, interrupted transfers, repeated acknowledgments and tamper detection. Local subprocess pipes stand in for SSH. No test records sound.
 
+[Meeting edit tests](../tests/test_boundaries.py) simulate model replies and reject network and process calls inside each fixture. They check confirmation, time windows, citations, undo, paging, permissions and concurrent edits. The index test uses synthetic vectors when NumPy is available. These checks do not measure the model's judgment on real conversations.
+
 On macOS the application includes a separate self-test.
 
 ```sh
@@ -17,7 +19,23 @@ python3 everrec.py build
 "build/EverRec 24.app/Contents/MacOS/EverRec24" --self-test
 ```
 
-This opens a hidden WebKit view, loads the sample library and exits. It does not contact a Pocket. The app is locally signed. There is no notarized installer.
+This opens a hidden WebKit view, loads the sample library and checks merge, undo and split before exiting. It does not contact a Pocket. The app is locally signed. There is no notarized installer.
+
+## Meeting edits on Pocket
+
+Three synthetic English clips (76.5 seconds total) went through Qwen3-ASR-1.7B and Qwen4-35B-A3B on a Tiiny Pocket. The Mac editor used an isolated library. Recording stayed paused. Only local model endpoints were available. One transcription request returned HTTP 500 on a rerun and succeeded on retry.
+
+| Case | What happened |
+| --- | --- |
+| [Room booking after a break](https://triskn.github.io/everrec-24/#boundaries) | With a simulated two-minute gap, Pocket suggested merging the search for 80 seats with the decision to book Hall B (90 seats) in 0.697 s. |
+| Different subjects close together | Pocket recommended keeping the booking and payroll separate despite a shorter 75-second gap (0.702 s). Both suggestions required confirmation to change the library. |
+| [Payroll followed by warehouse safety](https://triskn.github.io/everrec-24/#split) | The test selected the speech timestamp at 19.177 s for a scripted change at 19.160 s. Nina’s spreadsheet stayed under payroll and Omar’s replacement ramp under safety. A person picks the cut in the editor. |
+
+The library went from three meetings to two after a merge, back to three after a split, then to two and three as we undid both edits. The original files matched their initial checksums. The screenshots show the Mac editor connected to the test library. The web demo replays those cases separately.
+
+In a separate check with **18 scripted pairs of notes**, the local model handled 13 pairs (eight merge suggestions, five keep separate). Its median response time on Pocket was **0.703 s**, excluding SSH and human review. Explicit closing and opening cues kept three pairs separate. Time rules excluded one overlap and one gap over ten minutes.
+
+An earlier run incorrectly suggested joining interviews with different candidates. We added the closing and opening rule, then reused some of those examples. All 18 final outcomes matched the expected labels. These are regression checks. Accuracy in a live meeting room remains unknown.
 
 ## Prior Pocket 128S run
 
@@ -91,6 +109,7 @@ For the scale test, we expanded ten synthetic meetings with 990 generated, repet
 | [listen.py](../src/listen.py) · [worker.py](../src/worker.py) · [minutes.py](../src/minutes.py) | Speech boundaries, jobs and structured notes |
 | [inference.py](../src/inference.py) · [semantic.py](../src/semantic.py) | Local model adapters |
 | [privacy.py](../src/privacy.py) · [outbox.py](../src/outbox.py) · [sync.py](../src/sync.py) | Permission, export and pull |
+| [boundaries.py](../src/boundaries.py) | Local merge suggestions and reversible changes to the meeting library |
 | [memory_index.py](../src/memory_index.py) · [vault.py](../src/vault.py) | Search and evidence selection |
 | [demo.html](../demo.html) · [Studio.swift](../src/Studio.swift) · [studio.py](../src/studio.py) | Shared UI, native wrapper and local bridge |
 

@@ -57,7 +57,7 @@ def vault_rpc(q):
             stderr=subprocess.DEVNULL,
             timeout=125
             if q["op"] == "ask"
-            else (58 if q["op"] in ("search", "memory_refresh") else 25),
+            else (80 if q["op"] in ("search", "memory_refresh", "boundary_suggest") else 25),
         )
     )
 
@@ -107,9 +107,19 @@ def manage_privacy(req, send=vault_rpc):
             "memory_clear",
             "memory_open",
             "memory_status",
+            "boundary_view",
+            "boundary_suggest",
+            "boundary_apply",
         ),
         "invalid_action",
     )
+    if op == "boundary_apply":
+        check(
+            req.get("confirmed") is True
+            and type(req.get("revision")) is str
+            and req.get("action") in ("merge", "split", "undo"),
+            "invalid",
+        )
     if op in ("memory_refresh", "memory_clear"):
         check(req.get("confirmed") is True and type(req.get("revision")) == str, "invalid")
         req = {k: req[k] for k in ("op", "base", "revision")}
@@ -175,7 +185,11 @@ def handle(req, transfer=rpc):
         return read(Path(__file__).resolve().with_name("retrieval_demo.json"))
     if req["op"] in ("strategy_read", "strategy_save"):
         return preference(req)
-    if req["op"].startswith(("privacy_", "memory_")) or req["op"] in ("enroll", "search", "ask"):
+    if req["op"].startswith(("privacy_", "memory_", "boundary_")) or req["op"] in (
+        "enroll",
+        "search",
+        "ask",
+    ):
         return manage_privacy(req)
     DRAFTS.mkdir(mode=0o700, exist_ok=True)
     check(not DRAFTS.is_symlink() and DRAFTS.stat().st_uid == os.getuid(), "folder")

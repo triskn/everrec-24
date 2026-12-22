@@ -48,6 +48,18 @@ Save on the Mac, then review and confirm the change with Pocket. The first proce
 
 Search can use keywords, semantic similarity or both. Check the active mode when the embedding model is missing. Removing a meeting from search also removes its active index entries. Files already on your Mac stay in place.
 
+## 6. Fix a meeting boundary
+
+Open a note on the Mac and select **Edit meetings**. Editing your library requires a Pocket with editing support.
+
+To practice, [review a suggested merge](https://triskn.github.io/everrec-24/#boundaries) or [split one note at 00:19](https://triskn.github.io/everrec-24/#split). You can also open `demo.html` offline, choose **Edit meetings** and select **Try a suggested merge** or **Try a split**. These examples use saved notes and speech times from a Pocket test with synthetic audio. The merge suggestion is precomputed. Reload to reset the demo.
+
+- **Merge** shows the previous or next approved meeting. A short gap can also appear as a hint when you open a note. For separate recordings up to ten minutes apart, opening the comparison asks the running Tiiny notes model whether the discussion continued. If one note explicitly closes a meeting and the next explicitly starts a different one, a local rule can recommend keeping them separate without running the model. Check the two summaries and confirm the merge yourself. You can still merge manually if the model is unavailable.
+- **Split** lets you move between verified speech timestamps. The clock skips gaps between files. Preview the nearest cited note on each side. An item stays with its earliest source line. Check entries marked **Review** for missing references or references that cross the cut. No valid second line means no split within that recording.
+- **Undo** restores the previous grouping in the library. Undo later edits to either side first. Original notes remain accessible from the editor. A merged view supports up to 16 parts.
+
+The library combines existing summaries or previews cited items after a split. Split titles come from the section’s own cited text and start time. A split can leave a part with no cited items. The original recording, notes, sync receipts and Mac exports stay intact. If you use meeting memory, follow the refresh link to update the index. You can browse current notes while a refresh is pending.
+
 ## Keyboard shortcuts
 
 Use **⌘ K** in the Mac app to focus search. Use **Escape** outside the search box to clear the current query. Switch between English and Chinese in the upper-right corner. The language of generated notes is a separate template setting.

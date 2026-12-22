@@ -67,18 +67,9 @@ def stamp(row):
 
 
 def eligible(db, policy):
-    if policy["settings"]["kb"] == "off":
-        return {}
-    rows = {}
-    for row in p.listrows(db):
-        k = row["id"]
-        d = p.AUDIO / k
-        if not JOB.fullmatch(k) or not row["manifest"] or d.is_symlink() or not d.is_dir():
-            continue
-        if p.access(d, policy)[0] not in ("notes", "text"):
-            continue
-        rows[k] = row
-    return rows
+    import boundaries
+
+    return boundaries.project(db, policy)[0]
 
 
 @contextlib.contextmanager
@@ -204,10 +195,10 @@ def refresh(db, policy, q, v, encode=None):
             except (ValueError, KeyError, OSError, TypeError):
                 bad += 1
                 continue
-            if len(doc) > CAP or not doc:
+            if len(doc) > 1024 or not doc:
                 bad += 1
                 continue
-            if len(work) + len(doc) > CAP:
+            if work and len(work) + len(doc) > CAP:
                 break
             seen.append((k, stamp(rows[k]), len(doc)))
             work.extend((k, j, e) for j, e in enumerate(doc))
@@ -242,8 +233,11 @@ def refresh(db, policy, q, v, encode=None):
 def detail(db, policy, q, v):
     k = q.get("id", "")
     check(JOB.fullmatch(k), "invalid")
-    row = next((r for r in p.listrows(db) if r["id"] == k), None)
-    if not row or p.access(p.AUDIO / k, policy)[0] == "off":
+    import boundaries
+
+    rows = eligible(db, policy)
+    row = rows.get(k)
+    if not row:
         return dict(error="disabled")
     if q.get("indexed"):
         with index() as cx:
@@ -254,7 +248,11 @@ def detail(db, policy, q, v):
                 ).fetchone()
             ):
                 return dict(error="conflict")
-    return dict(items=note(row, v), duration=round(row["samples"] / 16000))
+    items = note(row, v)
+    gap = boundaries.nearby_gap(rows, k, v.files)
+    if gap is not None and items:
+        items[0]["nearbyGap"] = gap
+    return dict(items=items, duration=round(row["samples"] / 16000))
 
 
 def note(row, v):

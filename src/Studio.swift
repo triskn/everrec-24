@@ -50,21 +50,70 @@ final class Studio: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKScr
     }
     func checkStrategy() {
         web.evaluateJavaScript("document.querySelectorAll('.noteRow').length===13 && !!document.querySelector('.noteTitle') && !!document.querySelector('#lang-zh')") {v,_ in
-            if v as? Bool == true {print("WKWebView local library OK · local mode OK");exit(0)}
+            if v as? Bool == true {self.checkSampleEdits();return}
             DispatchQueue.main.asyncAfter(deadline:.now()+0.2){self.checkStrategy()}
+        }
+    }
+    func checkSampleEdits() {
+        // In smoke mode the native bridge rejects every device request, even on a regression.
+        let script = """
+        const count = () => document.querySelectorAll('.noteRow').length
+        const button = async id => {
+            for (let n=0;n<50;n++) {
+                const b=document.getElementById(id)
+                if (b && !b.disabled && !b.closest('[inert]')) {
+                    b.click()
+                    await new Promise(r=>setTimeout(r,30))
+                    return
+                }
+                await new Promise(r=>setTimeout(r,30))
+            }
+            throw Error(id)
+        }
+        await button('editMeetings')
+        await button('tryMerge')
+        if (!document.querySelector('#mergeVerdict.yes') || count()!==15) return false
+        await button('applyEdit')
+        if (count()!==14) return false
+        await button('editMeetings')
+        await button('tab-undo')
+        await button('applyEdit')
+        if (count()!==15) return false
+        await button('editMeetings')
+        await button('tab-split')
+        await button('cutBack')
+        await button('applyEdit')
+        return count()===16
+        """
+        web.callAsyncJavaScript(script, arguments:[:], in:nil, in:.page) { result in
+            if case .success(let ok) = result, ok as? Bool == true {
+                print("WKWebView local library OK · sample merge, undo and split OK")
+                exit(0)
+            }
+            exit(4)
         }
     }
     func userContentController(_ c:WKUserContentController,didReceive message:WKScriptMessage,replyHandler:@escaping (Any?,String?)->Void) {
         guard message.webView === web, message.frameInfo.isMainFrame, message.name=="studio",
               let req=message.body as? [String:Any], let op=req["op"] as? String,
-              ["library","save","inspect","publish","privacy_draft","privacy_save","privacy_status","privacy_apply","enroll","search","ask","strategy_read","strategy_save","strategy_demo","view_read","view_save","memory_refresh","memory_clear","memory_open","memory_status"].contains(op), !smoke || ["library","view_read","strategy_read","privacy_draft"].contains(op),
+              ["library","save","inspect","publish","privacy_draft","privacy_save","privacy_status","privacy_apply","enroll","search","ask","strategy_read","strategy_save","strategy_demo","view_read","view_save","memory_refresh","memory_clear","memory_open","memory_status","boundary_view","boundary_suggest","boundary_apply"].contains(op), !smoke || ["library","view_read","strategy_read","privacy_draft"].contains(op),
               let payload=try? JSONSerialization.data(withJSONObject:req),payload.count<=32768 else {replyHandler(nil,"invalid");return}
         let zh=req["ui"] as? String=="zh"
-        if ["publish","privacy_apply","enroll","memory_refresh","memory_clear"].contains(op) {
+        let writes = ["publish","privacy_apply","enroll","memory_refresh","memory_clear","boundary_apply"].contains(op)
+        if writes {
             guard !writing else {replyHandler(nil,"busy");return}
             let alert=NSAlert()
             var skip=false
-            if op=="memory_refresh" || op=="memory_clear" {
+            if op=="boundary_apply" {
+                guard req["confirmed"] as? Bool==true, req["revision"] is String, req["base"] is String,
+                      let kind=req["action"] as? String, ["merge","split","undo"].contains(kind)
+                    else {replyHandler(nil,"invalid");return}
+                let verbs = ["merge":zh ? "合并这两场会议？" : "Merge these meetings?",
+                             "split":zh ? "在这里拆分会议？" : "Split this meeting here?",
+                             "undo":zh ? "撤销这次分场修正？" : "Undo this edit?"]
+                alert.messageText=verbs[kind]!
+                alert.informativeText=zh ? "仅修改 Pocket 上的会议库。原始文件和同步设置会保留。" : "Only the library on Pocket changes. Original files and sync settings stay intact."
+            } else if op=="memory_refresh" || op=="memory_clear" {
                 guard req["confirmed"] as? Bool==true, let ver=req["revision"] as? String, let base=req["base"] as? String else {replyHandler(nil,"invalid");return}
                 skip=op=="memory_refresh" && req["followup"] as? Bool==true && Date()<expires && continuation==base+"/"+ver
                 if op=="memory_clear" {
@@ -116,7 +165,7 @@ final class Studio: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKScr
             } catch {}
             let response=value
             DispatchQueue.main.async {
-                if ["publish","privacy_apply","enroll","memory_refresh","memory_clear"].contains(op) {self.writing=false}
+                if writes {self.writing=false}
                 if op=="memory_refresh", let r=response as? [String:Any],r["error"]==nil,let info=r["memory"] as? [String:Any], let rev=info["revision"] as? String,let base=req["base"] as? String,let pending=info["pending"] as? Int,pending>0 {
                     self.continuation=base+"/"+rev
                     self.expires=Date().addingTimeInterval(30)

@@ -296,6 +296,9 @@ def modify(db, q, arm=timer):
             )
             choices[target["id"]] = q["scope"]
         r = revision(r["version"] + 1, cfg, choices)
+        import boundaries
+
+        boundaries.reconcile(db, r)
         atom(CONFIG, r)
         check(current() == r, "write")
         if os.path.lexists(ROOT / "meeting-memory.sqlite"):

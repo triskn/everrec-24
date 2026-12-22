@@ -22,6 +22,12 @@
 
 ![Sample draft showing notes only and a seven-day retention period](images/settings.png)
 
+### Meeting edits
+
+The Mac receives approved summaries, note excerpts and available cut times over the existing SSH connection. Pocket reads line times locally. Editing needs no raw audio or transcript text on the Mac. A gap hint uses timing only. Opening an eligible comparison sends the two titles, short summaries and gap to the existing model on Pocket. Only you can confirm an edit.
+
+Pocket stores an owner-only edit history at `store/boundaries.json`. It contains identifiers, integrity checks, line ranges and times. It contains no meeting text or audio. Each view checks the current permission of every source. A mixed-access merge uses the more restrictive scope. Removing a source from library access drops dependent edits and prunes obsolete index entries. Clearing the search index alone leaves edits in place. Synced files keep their original boundaries.
+
 ### What changing a rule does
 
 - A new recording saves its own policy. Export uses the narrower of the recorded scope and current transfer permission. A later change to full export cannot expand a notes-only capture.

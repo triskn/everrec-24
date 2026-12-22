@@ -24,6 +24,15 @@
 
 The sample library runs in your browser. Sample questions replay saved results. Other queries use literal matching. For offline use, open [demo.html](demo.html) from a local copy of the project. [Take the illustrated tour →](docs/guide.md)
 
+### What if the room goes quiet in the middle of a meeting?
+
+| [Try a suggested merge →](https://triskn.github.io/everrec-24/#boundaries) | [Try a manual split →](https://triskn.github.io/everrec-24/#split) |
+| --- | --- |
+| A two-minute break left the room search and the final booking in separate notes. Compare them before you merge. | Payroll and warehouse safety share one recording. Move the cut to the first line of the second meeting at **00:19**. |
+| [![Reviewing the two workshop notes on Mac](docs/images/merge-review.png)](https://triskn.github.io/everrec-24/#boundaries) | [![Choosing a speech timestamp and previewing each side of the split](docs/images/split-review.png)](https://triskn.github.io/everrec-24/#split) |
+
+Both examples replay [Pocket results from synthetic English audio](docs/testing.md#meeting-edits-on-pocket). You can confirm and undo edits in the browser. No model runs in the demo. On your own Pocket, [edits change the library](docs/guide.md#6-fix-a-meeting-boundary) and leave the source files intact.
+
 ## Set up your own meeting room
 
 **Developer preview · Mac companion + Tiiny Pocket 128S**. Start with a Mac with Xcode Command Line Tools and an existing verified SSH alias for the Pocket desktop user. Check [the Pocket requirements](docs/setup.md#before-you-install), including system Python 3.11, the graphical session and local models.

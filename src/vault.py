@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import boundaries
 import privacy as p
 import semantic
 import support
@@ -89,6 +90,8 @@ def inside(date, period, now):
 
 
 def files(row):
+    if "parts" in row.keys():
+        return lambda name: boundaries.document(row, name, files)
     d = AUDIO / row["id"]
     manifest = d / "manifest.json"
     check(
@@ -111,9 +114,10 @@ def evidence(row, access, kind):
     title = m.get("title", "")[:140]
     created = int(row["created"] - row["samples"] / 16000)
     lines = load("transcript.json")["rows"] if access == "text" else []
-    offsets = {r["id"]: int(r["start"]) for r in lines}
+    offsets = {(r.get("part"), r["id"]): int(r["start"]) for r in lines}
 
-    def part(group, label, body, refs):
+    def part(group, label, body, refs, source=None):
+        meta = source or {}
         return dict(
             id=row["id"],
             at=created,
@@ -122,10 +126,14 @@ def evidence(row, access, kind):
             label=label[:70],
             text=body[:650],
             refs=refs[:8],
-            seconds=offsets.get(refs[0]) if refs else None,
+            seconds=offsets.get((meta.get("part"), refs[0])) if refs else None,
+            **(
+                {"part": meta["part"], "review": bool(meta.get("review"))} if "part" in meta else {}
+            ),
+            **({"edited": True} if "parts" in row.keys() else {}),
         )
 
-    if kind == "all":
+    if kind in ("all", "overview"):
         yield part("overview", "摘要", m["summary"], [])
     for key, label in [("decisions", "决策"), ("todos", "行动项")]:
         if kind not in ("all", key):
@@ -136,14 +144,15 @@ def evidence(row, access, kind):
                 label,
                 " · ".join(str(n) for n in (x.get("owner"), x["text"], x.get("due")) if n),
                 x.get("refs", []),
+                x,
             )
     if kind == "all":
         for section in m.get("sections", []):
             for x in section["items"]:
-                yield part("section", section["label"], x["text"], x.get("refs", []))
+                yield part("section", section["label"], x["text"], x.get("refs", []), x)
     if kind in ("all", "quotes"):
         for x in lines:
-            yield part("quotes", "原话 · " + x["speaker"], x["text"], [x["id"]])
+            yield part("quotes", "原话 · " + x["speaker"], x["text"], [x["id"]], x)
 
 
 def search(db, policy, q, now, encode=None, report=None):
@@ -153,8 +162,8 @@ def search(db, policy, q, now, encode=None, report=None):
     period = q["period"]
     mode = q["op"]
     check(
-        kind in ("all", "todos", "decisions", "quotes")
-        and period in ("all", "today", "week", "last", "month"),
+        kind in ("all", "overview", "todos", "decisions", "quotes")
+        and period in ("all", "today", "week", "last", "month", "quarter", "year"),
         "invalid_filter",
     )
     if mode == "ask":
@@ -205,6 +214,27 @@ def search(db, policy, q, now, encode=None, report=None):
     ]
     strategy = q.get("strategy", "keyword")
     check(strategy in semantic.MODES, "strategy")
+    # Opening a page after an edit should not read every transcript and note.
+    if not query and mode == "search" and kind == "overview":
+        skip = q.get("offset", 0)
+        check(type(skip) is int and 0 <= skip <= 1000000, "bad_offset")
+        rows = [
+            r
+            for r in boundaries.project(db, policy)[0].values()
+            if inside(boundaries.start(r), period, now)
+        ]
+        page = []
+        bad = 0
+        for r in rows[skip : skip + 30]:
+            try:
+                page.extend(evidence(r, "notes", "overview"))
+            except (ValueError, KeyError, TypeError, OSError):
+                bad += 1
+        if report is not None:
+            report.update(
+                used="list", requested=strategy, total=len(rows), candidates=len(rows), offset=skip
+            )
+        return page, len(rows), bad
     if not words and query and kind == "all" and strategy == "keyword":
         if report is not None:
             report.update(used="keyword", requested=strategy, candidates=0)
@@ -214,15 +244,12 @@ def search(db, policy, q, now, encode=None, report=None):
     with contextlib.closing(sqlite3.connect(":memory:")) as idx:
         idx.execute("PRAGMA temp_store=MEMORY")
         idx.execute("CREATE VIRTUAL TABLE docs USING fts5(body,heading)")
-        for r in p.listrows(db):
+        for r in boundaries.project(db, policy)[0].values():
             if not JOB.fullmatch(r["id"]) or not inside(
                 r["created"] - r["samples"] / 16000, period, now
             ):
                 continue
-            d = AUDIO / r["id"]
-            if d.is_symlink():
-                continue
-            access, _ = p.access(d, policy)
+            access = "notes" if q.get("_notes_only") else r["access"]
             if access == "off" or (kind == "quotes" and access != "text"):
                 continue
             try:
@@ -255,6 +282,11 @@ def search(db, policy, q, now, encode=None, report=None):
         else:
             lexical = list(range(len(entries))) if not query or kind != "all" else []
     ranked, meta = semantic.retrieve(query, entries, lexical, strategy, encode)
+    if not query and mode == "search":
+        skip = q.get("offset", 0)
+        check(type(skip) is int and 0 <= skip <= 1000000, "bad_offset")
+        meta.update(total=len(ranked), offset=skip)
+        ranked = ranked[skip:]
     if report is not None:
         report.update(meta)
     return [entries[i] for i in ranked[: (12 if mode == "ask" else 30)]], n, bad
@@ -318,19 +350,28 @@ def handle(q, arm=p.timer):
     with contextlib.closing(init()) as db:
         if op in ("privacy_apply", "enroll"):
             return p.modify(db, q, arm)
-        with p.fence(op in ("memory_refresh", "memory_clear")):
+        if op == "boundary_suggest":
+            return boundaries.suggest(db, q, files)
+        with p.fence(op in ("memory_refresh", "memory_clear", "boundary_apply")):
             policy = p.current()
             if op == "privacy_status":
                 return dict(
                     p.status(db, policy, q.get("offset", 0)),
                     retrieval=semantic.capabilities(),
                     memoryCap=True,
+                    boundaryCap=True,
                     indexEnabled=mi.location().is_file(),
                 )
             if op == "memory_status":
                 return dict(
                     sha=policy["sha"], settings=policy["settings"], memory=mi.status(db, policy)
                 )
+            if op in boundaries.OPS:
+                if q.get("base") != policy["sha"]:
+                    return dict(error="conflict")
+                if policy["settings"]["kb"] == "off":
+                    return dict(error="disabled")
+                return boundaries.handle(db, policy, q, files)
             check(
                 op in ("search", "ask", "memory_refresh", "memory_clear", "memory_open"), "invalid"
             )
@@ -350,6 +391,14 @@ def handle(q, arm=p.timer):
                 and bool(q.get("indexed")) != mi.location().is_file()
             ):
                 return dict(error="conflict")
+            # After an edit, stale vectors are pruned. Browse and search from verified
+            # notes until the user refreshes memory. Never return a stale AI answer.
+            temporary = None
+            if q.get("indexed") and op == "search" and boundaries.path().exists():
+                status = mi.status(db, policy)
+                if status["pending"] or status["stale"]:
+                    temporary = status
+                    q = dict(q, indexed=False, _notes_only=True)
             if q.get("indexed"):
                 result = mi.search(db, policy, q, time.time(), mod)
                 if result.get("reason") or result.get("error"):
@@ -358,6 +407,8 @@ def handle(q, arm=p.timer):
                 meta = {}
                 items, n, bad = search(db, policy, q, time.time(), report=meta)
                 result = dict(items=items, meetings=n, skipped=bad, retrieval=meta)
+                if temporary:
+                    result.update(memory=temporary, temporary=True)
             if op == "ask":
                 if result.get("skipped"):
                     result.update(reason="incomplete")

@@ -55,6 +55,41 @@
 #upSettings{margin-right:-6px}
 @media(max-height:700px){.simpleSettings{padding-block:22px;gap:15px}.simpleSettings .screenLead{margin-top:-9px}.quickBody{margin-top:0}.quickBody .settingLine{padding:13px 0}.plainFacts{padding-top:13px}.draftFoot{padding:9px 0 0}.simpleSettings .screenTitle{font-size:27px}.simpleSettings .moreOptions summary{min-height:43px}}
 @media(max-width:655px){.simpleSettings{padding-top:23px;gap:16px}.simpleSettings .screenLead{margin-top:-9px}.simpleSettings .screenTitle{font-size:26px}.quickBody .settingLine{display:grid;gap:9px;grid-template-columns:1fr;padding:14px 0}.quickBody .pick,.draftFoot .primary{width:100%}.quickBody{margin-top:1px}.quickLabel .eyebrow{font-size:10px}.quickLabel button{white-space:normal;font-size:11px}.draftFoot{padding:10px 0 3px}.draftFoot .draftHint{font-size:12px}.processing{align-items:flex-start}.processing svg{margin-top:2px}#top:has(#upSettings) .sampleTag{display:none}.crumb:has(#upSettings) .crumbTitle{display:none}#upSettings{padding-inline:1px}.settingLine>.row{flex-wrap:wrap}.settingLine .row .pick{max-width:100%}}
+.editSessions{margin-left:auto;flex-shrink:0}
+.dateline:has(.editSessions){flex-wrap:wrap}
+.noteDoc .gapHint{color:#28634d;background:#e9f5ef;display:inline-flex;gap:6px;align-items:center;padding:5px 9px;border-radius:6px;font-size:12px;margin-top:4px}
+.editDeck{display:grid;gap:15px;font-size:14px;min-width:0}
+.editDeck h3,.editDeck p{margin:0;overflow-wrap:anywhere}
+.editDeck .mini{font-size:12px;color:var(--muted);line-height:1.5}
+.editTabs{display:flex;gap:3px;background:#f2f3ef;border-radius:9px;padding:3px}
+.editTabs button{flex:1;box-shadow:none;border:0;background:transparent;font-size:13px;color:var(--muted)}
+.editTabs button[aria-pressed=true]{background:white;color:var(--text);box-shadow:0 1px 3px #161c1720}
+.editPane{display:grid;gap:13px;min-width:0}
+.editCard{border:1px solid var(--border);padding:13px 15px;display:grid;gap:6px;border-radius:11px;min-width:0}
+.editCard h3{font-size:15px;letter-spacing:-.01em}
+.editCard p{font-size:13px;line-height:1.45}
+.editPane select{max-width:100%;width:100%;min-width:0;font-size:14px}
+.editVerdict{display:flex;gap:10px;padding:12px 14px;background:#f5f5f2;border-radius:9px;color:var(--muted);font-size:13px;line-height:1.5}
+.editVerdict svg{flex-shrink:0;margin-top:1px}
+.editVerdict.yes{background:#e7f4ee;color:#1c6245}
+.editFooter{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.editFooter .primary{margin-left:auto}
+.splitBar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:7px;font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
+.splitBar strong{font-size:18px;color:#192a23;letter-spacing:-.03em}
+.splitBar span:last-child{text-align:right}
+.splitChooser{display:flex;gap:12px;align-items:center}
+.splitChooser input{accent-color:#267157;cursor:pointer;min-width:0;padding:0;flex:1;height:28px}
+.splitPreview{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.splitPreview .editCard{align-content:start;box-shadow:inset 0 3px #ec824f}
+.splitPreview .editCard + .editCard{box-shadow:inset 0 3px #61ab91}
+.editContext{border-top:1px solid var(--border);padding-top:11px}
+.editContext summary{cursor:pointer;font-size:13px}
+.editContext p{margin:8px 0}
+.editOrigin{padding:2px 6px;border-radius:5px;background:#f1f2ee;font-size:11px;color:var(--muted)}
+.editOrigin.warn{background:#fff0dd;color:#88551d}
+.editDeck button:focus-visible{outline:2px solid #288564;outline-offset:2px}
+@media(max-width:520px){#modal{padding:16px;width:94vw}.splitPreview{grid-template-columns:1fr}.editCard{padding:10px}.editFooter button{font-size:12px}.editDeck{gap:10px}.dateline{flex-wrap:wrap}.editSessions{margin-left:0}}
+
 </style></head>
 <body spellcheck="false"><div id="desk"><aside id="side"></aside><main id="main"><header id="top"></header><div id="content"></div></main></div>
 <div id="status" role="status" hidden></div><div id="working" hidden></div><dialog id="modal"></dialog>
@@ -81,7 +116,7 @@ function titleHint(n,v){n.title=v;return n}
 const settings={language:initial.lang,review:false};
 let demo=initial.standalone,page='meetings',pref='keyword',strategy='keyword',busy=false,rev=null,memory=null,lib=null,demoSession={},liveSettings=null,clockTimer,toastTimer,epoch=0,stopRequested=false;
 function msg(t,bad=false){clearTimeout(toastTimer);$('status').className=bad?'bad':'';$('status').textContent=t;$('status').hidden=false;toastTimer=setTimeout(()=>$('status').hidden=true,bad?6600:3900)}
-function fault(err){return ({draft_changed:T('Your saved draft changed. Reload it before saving.','草稿有变动，请重新加载后再保存。'),offline:T('Could not reach Pocket. No automatic retry.','无法连接 Pocket，不会自动重试。'),legacy:T('Update Pocket to use meeting memory and verified answers. Keyword search remains available.','当前 Pocket 需更新后才能使用长期记忆与依据问答。仍可使用关键词检索。'),index_off:T('The index is off. Open Memory to build it.','索引未开启。请到长期记忆创建。'),conflict:T('Permissions or content changed. Read Pocket again.','授权或内容有变化，请重新读取设备。'),busy:T('Pocket is busy. Try again later.','Pocket 正忙，请稍后再试。'),disabled:T('Open Settings, then Schedule & access to allow searches.','请先在设置的「时段与权限」中授权纪要检索。'),pause_first:T('Change these settings only while recording is paused.','请在录音暂停时更改这些设置。'),embedding:T('Indexing stopped. Check the local embedding model before continuing.','建库已停止，请检查设备上的向量模型。'),duplicate_heading:T('Choose distinct section names.','请使用不重复的栏目名。'),invalid_text:T('Check the template name and every section.','请检查模板名和各栏目。'),cancel:T('Cancelled.','已取消。'),timeout:T('Timed out. Check the device before trying again.','请求超时，请核对设备状态。')})[err.message]||T('Could not verify the result. No action will repeat automatically.','无法核对操作结果。不会自动重复操作。')}
+function fault(err){return ({too_many_parts:T('Keep a meeting to 16 parts or fewer.','一场会议最多保留 16 段。'),invalid_boundary:T('Choose a different break between lines.','请选择另一处语句分界点。'),draft_changed:T('Your saved draft changed. Reload it before saving.','草稿有变动，请重新加载后再保存。'),offline:T('Could not reach Pocket. No automatic retry.','无法连接 Pocket，不会自动重试。'),legacy:T('Update Pocket to use meeting memory and verified answers. Keyword search remains available.','当前 Pocket 需更新后才能使用长期记忆与依据问答。仍可使用关键词检索。'),index_off:T('The index is off. Open Memory to build it.','索引未开启。请到长期记忆创建。'),conflict:T('Permissions or content changed. Read Pocket again.','授权或内容有变化，请重新读取设备。'),busy:T('Pocket is busy. Try again later.','Pocket 正忙，请稍后再试。'),disabled:T('Open Settings, then Schedule & access to allow searches.','请先在设置的「时段与权限」中授权纪要检索。'),pause_first:T('Change these settings only while recording is paused.','请在录音暂停时更改这些设置。'),embedding:T('Indexing stopped. Check the local embedding model before continuing.','建库已停止，请检查设备上的向量模型。'),duplicate_heading:T('Choose distinct section names.','请使用不重复的栏目名。'),invalid_text:T('Check the template name and every section.','请检查模板名和各栏目。'),cancel:T('Cancelled.','已取消。'),timeout:T('Timed out. Check the device before trying again.','请求超时，请核对设备状态。')})[err.message]||T('Could not verify the result. No action will repeat automatically.','无法核对操作结果。不会自动重复操作。')}
 function denyBridge(){throw Error('external')}
 async function api(op,data={}){
  if(initial.standalone||demo)throw Error('external');
@@ -100,17 +135,17 @@ function modal(title,content,action,fn,danger=false){
  if(action)d.append(box('row end modalButtons',btn('cancel',T('Cancel','取消'),()=>d.close()),btn('confirm',action,()=>{d.close();fn()},danger?'danger':'primary')));
  d.showModal()
 }
-function newDemo(){
- demoSession={drafts:[],privacy:{...sampleData.defaults,kb:'notes'},saved:false,scope:{},enabled:true};
- for(const [row] of sampleData.notes)demoSession.scope[row.id]='notes';
+function newDemo(example=false){
+ demoSession={example,seq:0,drafts:[],privacy:{...sampleData.defaults,kb:'notes'},saved:false,scope:{},enabled:true};
+ for(const [row] of exampleSource())demoSession.scope[row.id]='notes';
  lib={drafts:demoSession.drafts,presets:clone(sampleData.presets),models:sampleData.models};
  strategy=pref='hybrid';refreshDemo()
 }
 function refreshDemo(){
  const d=demoSession,can=d.privacy.kb!=='off'&&d.privacy.share!=='device';
- const rows=sampleData.notes.filter(([r])=>can&&d.scope[r.id]!=='off');
+ const sources=exampleSource(),rows=can?demoGroups().map(g=>g.rows):[];
  memory={supported:true,enabled:d.enabled,ready:d.enabled?rows.length:0,entries:d.enabled?rows.flat().length:0,eligible:rows.length,pending:d.enabled?0:rows.length,updated:0};
- rev={settings:{...d.privacy},memoryCap:true,sha:'SAMPLE',version:1,selected:rows.length,total:sampleData.notes.length,offset:0,page:sampleData.notes.map(([r])=>({id:r.id,at:r.at,access:can?d.scope[r.id]:'off',maximum:can?'notes':'off',audio:false}))}
+ rev={settings:{...d.privacy},memoryCap:true,sha:'SAMPLE',version:1,selected:can?sources.filter(([r])=>d.scope[r.id]!=='off').length:0,total:sources.length,offset:0,page:sources.map(([r])=>({id:r.id,at:r.at,access:can?d.scope[r.id]:'off',maximum:can?'notes':'off',audio:false}))}
 }
 function resetPrivate(){clearTimeout(clockTimer);epoch++;resetLibrary();memory=rev=null;templateDoc=null;privacyDoc=null;draftProblem=false;lib=null;templateHistory=null}
 async function initLive(){
@@ -172,10 +207,10 @@ const groupName=k=>({overview:T('Summary','摘要'),decisions:T('Decisions','决
 const labelling=x=>x.kind==='section'?x.label:groupName(x.kind);
 function expire(){
  if(demo)return;
- clearTimeout(clockTimer);clockTimer=setTimeout(()=>{epoch++;resetLibrary();if(isLibrary()){render();msg(T('Cleared after five minutes.','五分钟后已自动清空。'))}},300000)
+ clearTimeout(clockTimer);clockTimer=setTimeout(()=>{epoch++;resetLibrary();if($('modal').querySelector('.editDeck')){$('modal').close();$('modal').replaceChildren()}if(isLibrary()){render();msg(T('Cleared after five minutes.','五分钟后已自动清空。'))}},300000)
 }
 function scoped(){
- return sampleData.notes.filter(([r])=>rev?.settings.kb!=='off'&&demoSession.scope[r.id]!=='off'&&({today:0,week:2,month:29,year:364,quarter:89,last:9,all:1e6}[period]>=Math.floor((Date.UTC(2026,11,16,15,59,59)/1000-r.at)/86400))&&(period!=='last'||Math.floor((Date.UTC(2026,11,16,15,59,59)/1000-r.at)/86400)>=3))
+ return demoGroups().map(g=>g.rows).filter(([r])=>rev?.settings.kb!=='off'&&rev?.settings.share!=='device'&&({today:0,week:2,month:29,year:364,quarter:89,last:9,all:1e6}[period]>=Math.floor((Date.UTC(2026,11,16,15,59,59)/1000-r.at)/86400))&&(period!=='last'||Math.floor((Date.UTC(2026,11,16,15,59,59)/1000-r.at)/86400)>=3))
 }
 function sampleResult(ask=false){
  const q=qtext.trim(),matches=Object.keys(sampleData.runs).find(s=>s.toLowerCase().replace(/[?？]/g,'')===q.toLowerCase().replace(/[?？]/g,''));
@@ -202,7 +237,7 @@ function cover(){
 async function openRow(i,seq=epoch){
  const row=results?.items[i];if(!row)return;
  let doc;
- if(demo)doc=sampleData.notes.find(r=>r[0].id===row.id);
+ if(demo)doc=demoGroups().map(g=>g.rows).find(r=>r[0].id===row.id);
  else if(results.focusNote?.[0]?.id===row.id)doc=results.focusNote;
  else if(results.modern&&row.kind!=='quotes')doc=(await api('memory_open',{base:results.base,id:row.id,indexed:results.indexed})).items;
  else doc=[row];
@@ -214,7 +249,7 @@ function chooseRow(i,jump=false){task(async()=>{
  try{await openRow(i,seq);if(seq===epoch){showReader();document.querySelectorAll('.noteRow').forEach((e,k)=>e.setAttribute('aria-pressed',String(k===i)));$('reader').scrollTop=0;if(jump)($('reader').querySelector('.selectedLine')||$('reader').querySelector('.noteTitle'))?.scrollIntoView({block:'center'})}}
  catch(e){resetLibrary();render();throw e}
 })}
-function runSearch(ask,offset=0){
+function runSearch(ask,offset=0,focusId=null,notice=''){
  if(busy)return;
  if(ask&&!qtext.trim())return msg(T('Enter a question first.','请先输入问题。'),true);
  task(async()=>{
@@ -229,15 +264,17 @@ function runSearch(ask,offset=0){
     const modern=!!r.memoryCap;
     const indexed=modern&&!!r.indexEnabled&&sec!=='quotes';
     if(!indexed&&['quarter','year'].includes(period))throw Error('index_off');
-    const kind=sec||(page!=='meetings'?page:!qtext.trim()&&indexed?'overview':'all');
+    const kind=sec||(page!=='meetings'?page:!qtext.trim()&&(indexed||r.boundaryCap)?'overview':'all');
     const data=await api(ask?'ask':'search',{query:qtext.trim(),kind,period,strategy,indexed,offset,desk:true,guarded:true,review:settings.review,base:r.sha,timeline:timeline&&!ask});
     if(seq!==epoch)return;
     if(!indexed&&!qtext.trim()&&page==='meetings'&&!sec)data.items=data.items.filter(x=>x.kind==='overview');
-    results={...data,base:r.sha,modern,indexed,ask};
+    results={...data,base:r.sha,modern,indexed:indexed&&!data.temporary,ask};
    }
-   if(results.items.length)await openRow(results.refs?.[0]?results.refs[0]-1:0,seq);
+   const target=focusId?results.items.findIndex(x=>x.id===focusId):-1;
+   if(results.items.length)await openRow(target>=0?target:results.refs?.[0]?results.refs[0]-1:0,seq);
    if(seq!==epoch)return;
-   render();expire()
+   render();expire();
+   if(notice){msg(notice);$('row-'+focusRow)?.scrollIntoView({block:'nearest'})}
   }catch(e){results=selected=rev=memory=null;render();throw e}
  },demo?'':T('Reading authorized notes…','正在读取已授权纪要…'))
 }
@@ -303,7 +340,7 @@ function bodyRow(x,key,selectedRow,idx){
   const fields=x.due?[x.due]:[],owner=x.owner||'',text=x.task||x.text;
   row.append(icon('square-check-big',16),box('taskNote',para(text),box('row person',owner?txt(owner,'assignee'):null,fields.length?box('row due',icon('calendar',13),txt(fields.join(' · '))):null)))
  }else row.append(txt(String(idx+1).padStart(2,'0'),'ordinal'),para(x.text));
- if(x.refs.length)row.append(titleHint(txt('↳ '+x.refs.join(', '),'refs'),T('Transcript line numbers','逐字稿行号')));
+ if(x.refs.length||x.review)row.append(titleHint(txt((x.review?T('Review · ','核对 · '):'')+(x.part?T('Part ','片段 ')+x.part+'  ':'')+(x.refs.length?'↳ '+x.refs.join(', '):''),x.review?'refs editOrigin warn':'refs'),T('Line numbers in the original transcript','原始逐字稿行号')));
  return row
 }
 function showReader(){
@@ -313,7 +350,18 @@ function showReader(){
  const row=results.items[focusRow]||selected[0];
  const found=selected.find(x=>x.kind==='overview');
  const doc=box('noteDoc',box('row dateline',icon('calendar-days',15),txt(date(row.at,'when')),txt('·'),txt(date(row.at,'time'))),hdr(1,row.title,'noteTitle'));
- if(found)doc.append(para(found.text,'lead'));
+ if(found&&(demo||rev?.boundaryCap)){
+  const dateline=doc.firstChild;
+  if(found.edited)dateline.append(txt(T('Edited','已修正'),'editOrigin'));
+  dateline.append(btn('editMeetings',T('Edit meetings','修正分场'),editBoundaries,'small editSessions','pencil'))
+  const gap=demo?sampleBoundaries(found.id).neighbors.filter(n=>n.canSuggest).sort((a,b)=>a.gap-b.gap)[0]?.gap:found.nearbyGap;
+  if(Number.isFinite(gap)){
+   const span=gap>0&&gap%60===0?T((gap/60)+' min',(gap/60)+' 分钟'):T(gap+' sec',gap+' 秒');
+   const label=T('Only '+span+' between meetings. Review for merge','相邻两场仅间隔 '+span+'，查看是否需要合并');
+   doc.append(btn('reviewGap',label,editBoundaries,'quiet gapHint','link-2'))
+  }
+ }
+ if(found)doc.append(para(found.text||T('No cited items in this part. Open Edit meetings to view the original notes.','这一段没有可引用的条目。点击「修正分场」查看原始纪要。'),'lead'));
  const units=new Map();
  for(const x of selected){
   if(x.kind==='overview')continue;
@@ -330,7 +378,7 @@ function libraryView(){
  const pageBody=box('library',searchBar()),browse=id('browse',box('browse'));
  if(demo&&!results){
   const q=qtext;qtext='';results=sampleResult();qtext=q;
-  selected=sampleData.notes.find(r=>r[0].id===results.items[0]?.id);focusRow=0
+  selected=demoGroups().map(g=>g.rows).find(r=>r[0].id===results.items[0]?.id);focusRow=0
  }
  if(!results)browse.append(cover());
  else{
@@ -339,7 +387,7 @@ function libraryView(){
    let s=r.demoTyped?T('Preview · Literal search only for custom text.','示例 · 自定义内容仅使用字面搜索。'):r.retrieval?.fallback?T('Keyword search used. Semantic search is unavailable for this request.','本次使用关键词。语义检索暂不可用。'):T('Search method · ','检索方式 · ')+(methods()[r.retrieval.used]||'');
    if(r.memory?.pending)s+=T(' · Refresh pending for ',' · 待更新 ')+r.memory.pending;
    if(r.skipped)s+=T(' · Skipped invalid files in ',' · 跳过校验失败的会议 ')+r.skipped;
-   pageBody.append(para(s,'notice'))
+   pageBody.append(r.temporary?box('notice row spread',txt(T('Showing current notes. Refresh memory to use the updated index.','已显示最新纪要，刷新长期记忆后可使用更新的索引。')),btn('toRefresh',T('Memory','长期记忆'),()=>go('memory'),'small')):para(s,'notice'))
   }
   if(!r.items.length){browse.append(noResults(r.ask?T('Not enough evidence','依据不足'):T('No results','没有匹配结果'),r.ask?muteReason(r):T('Try another date, check access or change the search terms.','请调整日期、核对授权或更换关键词。')))}
   else browse.append(collection(),id('reader',box('reader')))
@@ -347,6 +395,384 @@ function libraryView(){
  pageBody.append(browse);$('content').append(pageBody);
  if($('reader'))showReader();
  if($('prevNotes')){$('prevNotes').disabled=!loadOffset;$('nextNotes').disabled=loadOffset+30>=results.retrieval.total}
+}
+
+// Offline examples use a disposable library. No microphone, persistent store or model calls.
+// The Pocket replay contains three fictional notes, times and citations only.
+const editExamples=[
+ {
+  "starts": [
+   0,
+   3200,
+   5600,
+   8240,
+   9840,
+   14160,
+   17280
+  ],
+  "duration": 19751,
+  "offset": 0,
+  "title": "Orchid Launch Workshop Room Selection",
+  "summary": "80 guests have registered for the orchid launch workshop, and Hall A (capacity 60) was ruled out as too small. The capacity of Hall B still needs to be confirmed before a final room decision can be made.",
+  "decisions": [
+   {
+    "text": "Hall A is ruled out as a venue for the orchid launch workshop because it seats only 60 people and 80 guests have already registered.",
+    "refs": [
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "todos": [
+   {
+    "text": "Check the capacity of Hall B to determine if it can accommodate 80 guests.",
+    "owner": "Priya",
+    "due": null,
+    "refs": [
+     5,
+     6
+    ]
+   }
+  ]
+ },
+ {
+  "starts": [
+   0,
+   1840,
+   5360,
+   10160,
+   12800,
+   16640
+  ],
+  "duration": 19680,
+  "offset": 139.751,
+  "title": "Orchid Launch Workshop Venue Booking",
+  "summary": "The team confirmed Hall B (capacity 90) as the venue for the Orchid Launch Workshop, which expects 80 guests. The final decision was made to book Hall B, with Priya responsible for sending the booking confirmation.",
+  "decisions": [
+   {
+    "text": "Book Hall B as the venue for the Orchid Launch Workshop (seats 90, sufficient for 80 guests)",
+    "refs": [
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "todos": [
+   {
+    "text": "Send booking confirmation to the venue for Hall B",
+    "owner": "Priya",
+    "due": "Thursday",
+    "refs": [
+     5
+    ]
+   }
+  ]
+ },
+ {
+  "starts": [
+   0,
+   2080,
+   5760,
+   10160,
+   13520,
+   15200,
+   19177,
+   23097,
+   27097,
+   30057,
+   34697
+  ],
+  "duration": 37074,
+  "offset": 234.431,
+  "title": "Payroll Review and Warehouse Safety Meeting",
+  "summary": "The payroll review confirmed travel reimbursements will be paid on Friday with the travel budget held at four thousand dollars. The warehouse safety meeting agreed to replace the damaged blue loading ramp immediately and close the east entrance until the repair is complete.",
+  "decisions": [
+   {
+    "text": "Travel reimbursements will be paid on Friday.",
+    "refs": [
+     2
+    ]
+   },
+   {
+    "text": "The travel budget stays at four thousand dollars.",
+    "refs": [
+     4
+    ]
+   },
+   {
+    "text": "The damaged blue loading ramp will be replaced immediately.",
+    "refs": [
+     8
+    ]
+   },
+   {
+    "text": "The east entrance will be closed until the repair is complete.",
+    "refs": [
+     10
+    ]
+   }
+  ],
+  "todos": [
+   {
+    "text": "Send the updated payroll spreadsheet to finance.",
+    "owner": "Nina",
+    "due": "Wednesday",
+    "refs": [
+     3
+    ]
+   },
+   {
+    "text": "Order a replacement ramp.",
+    "owner": "Omar",
+    "due": "Monday",
+    "refs": [
+     9
+    ]
+   }
+  ]
+ }
+];
+function exampleMeetings(){
+ const subset=demoSession.example==='split'?[2]:[1,0];
+ return subset.map(i=>{
+  const m=editExamples[i],id='example-'+(i+1);
+  const base={id,title:m.title,at:Date.UTC(2026,11,17,2)/1000+m.offset};
+  const rows=[{...base,kind:'overview',text:m.summary,refs:[],label:'',duration:m.duration,cuts:m.starts.slice(1)}];
+  for(const kind of ['decisions','todos'])for(const item of m[kind]){
+   const when=m.starts[Math.min(...item.refs)-1],until=m.starts[Math.max(...item.refs)-1];
+   rows.push({...base,...item,kind,when,until,label:'',task:kind==='todos'?item.text:undefined})
+  }
+  return rows.map((r,j)=>({...r,sid:id+'-'+j}))
+ })
+}
+function exampleSource(){return demoSession.example?[...exampleMeetings(),...sampleData.notes]:sampleData.notes}
+function demoGroups(){
+ const d=demoSession;
+ if(!d.groups)d.groups=exampleSource().map(source=>{
+  const meta=source[0],duration=meta.duration||300000;
+  const rows=source.map((r,i)=>{
+   if(!i||r.when!==undefined)return r;
+   const when=Math.round((i-1)*duration/(source.length-1));
+   return {...r,when,until:when}
+  });
+  return {rows,roots:[meta.id],duration,cuts:meta.cuts||rows.slice(2).map(x=>x.when)}
+ });
+ return d.groups.filter(g=>g.roots.every(k=>d.scope[k]!=='off'))
+}
+function sampleBoundaries(key){
+ const groups=demoGroups(),i=groups.findIndex(g=>g.rows[0].id===key),group=groups[i];
+ if(!group)throw Error('conflict');
+ const mini=g=>({id:g.rows[0].id,title:g.rows[0].title,summary:g.rows[0].text,at:g.rows[0].at,duration:g.duration,edited:!!g.rows[0].edited});
+ const current=mini(group),rows=group.rows.slice(1);
+ const neighbors=[groups[i+1],groups[i-1]].filter(Boolean).map(g=>{
+  const other=mini(g),earlier=g===groups[i+1];
+  const gap=Math.round(earlier?current.at-other.at-other.duration/1000:other.at-current.at-current.duration/1000);
+  const pair=[current.id,other.id];
+  return {...other,earlier,gap,canSuggest:pair.includes('example-1')&&pair.includes('example-2')}
+ });
+ const markers=rows.map(r=>[r.when,r.task||r.text]).sort((a,b)=>a[0]-b[0]);
+ const sources=exampleSource().filter(r=>group.roots.includes(r[0].id)).map(r=>({title:r[0].title,summary:r[0].text}));
+ return {current,neighbors,markers,cuts:group.cuts,sources:current.edited?sources:[],canUndo:!!demoSession.back?.targets.includes(key)}
+}
+function editSample(ctx,change){
+ const d=demoSession,key=ctx.current.id,idx=m=>d.groups.findIndex(g=>g.rows[0].id===m);
+ const i=idx(key),base=d.groups[i];
+ if(change.action==='undo'){
+  const last=d.back;d.groups=last.before;d.back=last.parent;refreshDemo();return last.focus
+ }
+ const old={before:d.groups.slice(),parent:d.back,focus:key};
+ function group(lines,title,at,duration,roots,cuts,summary){
+  const id='preview-'+(++d.seq);
+  const meta={id,title,at,edited:true};
+  const first={...meta,kind:'overview',text:summary,refs:[]};
+  return {roots,duration,cuts,rows:[first,...lines.map(x=>({...x,...meta}))]}
+ }
+ const newer=[];
+ if(change.action==='merge'){
+  const j=idx(change.other),first=i>j?base:d.groups[j],second=i>j?d.groups[j]:base;
+  const x=first.rows[0],y=second.rows[0],offset=first.duration;
+  const lines=[first,second].flatMap((g,n)=>g.rows.slice(1).map(r=>({...r,part:n+1,when:r.when+n*offset,until:r.until+n*offset})));
+  const cuts=[...first.cuts,offset,...second.cuts.map(v=>v+offset)];
+  newer.push(group(lines,x.title+' / '+y.title,x.at,offset+second.duration,[...new Set([...first.roots,...second.roots])],cuts,[x.text,y.text].filter(Boolean).join(' · ')));
+  d.groups=d.groups.filter((g,n)=>n!==i&&n!==j);d.groups.splice(Math.min(i,j),0,...newer)
+ }else{
+  const point=change.atMs;
+  if(!ctx.cuts.includes(point))throw Error('invalid_boundary');
+  function segment(start,end){
+   const lines=base.rows.slice(1).filter(r=>r.when>=start&&r.when<end)
+    .map(r=>({...r,when:r.when-start,until:r.until-start,review:r.review||r.until>=end||!r.refs?.length}));
+   const cited=lines.filter(x=>!x.review).sort((a,b)=>a.when-b.when).map(x=>x.task||x.text);
+   const heading=(cited[0]||'').replace(/[.。]$/,'');
+   const title=(heading?(heading.length>86?heading.slice(0,85)+'…':heading)+' · ':'')+durationLabel(start);
+   const cuts=ctx.cuts.filter(x=>x>start&&x<end).map(x=>x-start);
+   return group(lines,title,base.rows[0].at+start/1000,end-start,base.roots,cuts,cited.slice(0,2).join(' '))
+  }
+  newer.push(segment(point,base.duration),segment(0,point));
+  d.groups=d.groups.slice();d.groups.splice(i,1,...newer)
+ }
+ d.back={...old,targets:newer.map(g=>g.rows[0].id)};refreshDemo();return newer[0].rows[0].id
+}
+function durationLabel(ms){
+ const n=Math.max(0,Math.round(ms/1000)),pair=x=>String(x).padStart(2,'0');
+ return (n>=3600?pair(Math.floor(n/3600))+':':'')+pair(Math.floor(n%3600/60))+':'+pair(n%60)
+}
+function beginExample(which){
+ if($('modal').open)$('modal').close();resetLibrary();newDemo(which);page='meetings';render();editBoundaries()
+}
+
+function editBoundaries(){
+ const key=selected?.[0]?.id,base=results?.base,seq=epoch;
+ if(!key||busy)return;
+ task(async()=>{
+  try{
+   const ctx=demo?sampleBoundaries(key):await api('boundary_view',{id:key,base});
+   if(seq!==epoch)return;
+   expire();boundaryDialog(ctx,base,seq)
+  }catch(err){resetLibrary();rev=memory=null;render();throw err}
+ },demo?'':T('Reading meeting times from Pocket…','正在读取 Pocket 上的会议时间…'))
+}
+function boundaryDialog(ctx,base,seq){
+ const current=ctx.current,d=$('modal'),request={id:current.id,base,revision:ctx.revision};
+ const neighbors=[...ctx.neighbors].sort((a,b)=>Number(b.canSuggest)-Number(a.canSuggest)||Math.abs(a.gap)-Math.abs(b.gap));
+ const tabs=box('editTabs'),pane=box('editPane'),foot=box('editFooter');
+ $('status').hidden=true;d.scrollTop=0;
+ const deck=box('editDeck',tabs,pane);
+ const mini=text=>para(text,'mini');
+ const card=(item,lead)=>box('editCard',lead,hdr(3,item.title),mini(item.summary||T('No cited notes in this section.','此段没有可引用的纪要。')));
+ const when=item=>date(item.at,'stamp')+'  ·  '+durationLabel(item.duration);
+ const verdict=id('mergeVerdict',box('editVerdict'));verdict.setAttribute('role','status');
+ let mode=neighbors.length&&current.id!=='example-3'?'merge':'split',other=neighbors[0],at=ctx.cuts[Math.floor(ctx.cuts.length/2)];
+ const change=()=>mode==='merge'?{action:mode,other:other.id}:mode==='split'?{action:mode,atMs:at}:{action:mode};
+ const confirm=btn('applyEdit','',()=>save(change()),'primary');
+ let checking=false;const responses=new Map();
+ const sourceText=T('Edits affect the library only. Original files and sync permissions stay intact.','修正仅影响会议库。原始文件和同步权限保持不变。');
+ if(ctx.sources?.length){
+  const history=h('details','editContext',h('summary','',T('Original notes','原始纪要')+' · '+ctx.sources.length));
+  for(const s of ctx.sources)history.append(para(s.title),mini(s.summary));deck.append(history)
+ }
+ const replay=demo&&current.id.startsWith('example-');
+ const sampleText=replay?T('Recorded Pocket test results from synthetic speech. No live model or mic. Reload to reset.','回放 Pocket 处理合成语音的结果。不会调用模型或麦克风。刷新即可重置。'):T('Sample notes with illustrative times. Reload to reset.','示例纪要和模拟时间。刷新即可重置。');
+ deck.append(mini(demo?sampleText:sourceText),foot);
+ if(demo&&!demoSession.back){
+  if(demoSession.example!=='merge')foot.append(btn('tryMerge',T('Try a suggested merge','试试合并建议'),()=>beginExample('merge'),'quiet small'));
+  if(demoSession.example!=='split')foot.append(btn('trySplit',T('Try a split','试试拆分'),()=>beginExample('split'),'quiet small'))
+ }
+ foot.append(confirm);
+ function status(note,yes=false){
+  verdict.className='editVerdict'+(yes?' yes':'');
+  verdict.replaceChildren(icon(yes?'circle-check':'info',16),para(note))
+ }
+ function enabled(){
+  confirm.disabled=(mode==='merge'&&!other)||(mode==='split'&&!ctx.cuts.length);
+  confirm.textContent=mode==='merge'?T('Merge meetings','合并会议'):mode==='split'?T('Split at ','拆分于 ')+durationLabel(at||0):T('Undo edit','撤销修正')
+ }
+ function save(edit){
+  if(seq!==epoch||busy||confirm.disabled)return;
+  d.close();
+  task(async()=>{
+   let result;
+   try{
+    if(demo)result={focus:editSample(ctx,edit)};
+    else result=await api('boundary_apply',{...request,...edit,confirmed:true});
+   }catch(err){
+    if(err.message!=='cancel'){resetPrivate();render()}
+    throw err
+   }
+   if(seq!==epoch)return;
+   epoch++;resetLibrary();page='meetings';memory=null;
+   if(!demo)rev=null;
+   const notice=edit.action==='merge'?T('Meetings merged.','会议已合并。'):edit.action==='split'?T('Meeting split.','会议已拆分。'):T('Edit undone.','已撤销修正。');
+   render();
+   setTimeout(()=>runSearch(false,result.offset||0,result.focus,notice),0)
+  },demo?'':T('Updating the library on Pocket…','正在更新 Pocket 会议库…'))
+ }
+ async function suggest(target){
+  if(!target.canSuggest){
+   status(demo?T('Manual merge only. The saved suggestion is for the two Orchid workshop notes.','仅手动合并。示例中的合并建议仅用于两段 Orchid 研讨会纪要。'):T('Manual merge only. Suggestions are limited to separate recordings up to 10 minutes apart.','可手动合并。仅对间隔不超过 10 分钟的独立录音提供建议。'));return
+  }
+  if(checking){status(T('Waiting for the local review…','正在等待本地判断…'));return}
+  if(!responses.has(target.id)){
+   checking=true;enabled();
+   status(T('Pocket is comparing the summaries locally. You can edit now.','Pocket 在本地比较两份已授权的摘要。你可以直接手动修正。'));
+   try{
+    const reply=demo?{suggested:target.canSuggest}:await api('boundary_suggest',{...request,other:target.id});
+    responses.set(target.id,reply.suggested===true?'yes':'no')
+   }catch(err){
+    if(!d.open||!deck.isConnected||seq!==epoch)return;
+    if(!['model_unavailable','ineligible'].includes(err.message)){
+     d.close();resetLibrary();rev=memory=null;render();msg(fault(err),true);return
+    }
+    responses.set(target.id,'manual')
+   }finally{checking=false;enabled()}
+  }
+  if(!d.open||!deck.isConnected||seq!==epoch||mode!=='merge')return;
+  if(target.id!==other.id)return suggest(other);
+  const verdictCode=responses.get(target.id);
+  if(verdictCode==='manual'){
+   status(T('No local recommendation. You can still merge by hand.','暂时没有本地模型建议，仍可手动合并。'));return
+  }
+  const tag=demo?T('Pocket replay · ','Pocket 回放 · '):T('Pocket · ','Pocket · ');
+  status(tag+(verdictCode==='yes'?T('Suggested merge. The second note appears to continue the same discussion.','建议合并。后一场的纪要看起来延续了同一段讨论。'):T('Keep separate. No clear continuation in these notes.','建议保持分开。两份纪要没有明显的延续关系。')),verdictCode==='yes')
+ }
+ function mergePane(){
+  if(!other){pane.append(mini(T('There are no adjacent approved meetings.','没有相邻的已授权会议。')));return}
+  if(neighbors.length>1)pane.append(select('mergeTarget',neighbors.map(n=>[n.id,(n.earlier?T('Previous','上一场'):T('Next','下一场'))+' · '+n.title]),other.id,k=>{other=neighbors.find(n=>n.id===k);draw()},T('Adjacent meeting','相邻会议'),'pick'));
+  const pair=other.earlier?[other,current]:[current,other];
+  const gap=other.gap<0?T('Overlapping times','时间重叠'):T('Gap  ','间隔  ')+durationLabel(other.gap*1000);
+  pane.append(card(pair[0],mini(when(pair[0]))),box('row',icon('link-2',15),mini(gap)),card(pair[1],mini(when(pair[1]))),verdict);
+  void suggest(other)
+ }
+ function splitPane(){
+  pane.append(hdr(3,current.title));
+  if(!ctx.cuts.length){pane.append(mini(T('No verified break between spoken lines in this recording.','没有可验证的语句分界点。')));return}
+  const range=id('cutPoint',h('input',''));range.type='range';range.min=0;range.max=current.duration;range.step=1;range.value=at;
+  range.setAttribute('aria-label',T('Split before this line','从这一句开始拆分'));
+  const clock=h('strong','',durationLabel(at)),preview=box('splitPreview');
+  const back=btn('cutBack','',()=>move(-1),'square','chevron-left',T('Earlier','向前一条'));
+  const next=btn('cutNext','',()=>move(1),'square','chevron-right',T('Later','向后一条'));
+  function move(step){update(ctx.cuts.indexOf(at)+step)}
+  function update(j){
+   j=Math.max(0,Math.min(ctx.cuts.length-1,j));at=ctx.cuts[j];range.value=at;
+   back.disabled=j===0;next.disabled=j===ctx.cuts.length-1;
+   clock.textContent=durationLabel(at);range.setAttribute('aria-valuetext',clock.textContent);
+   const left=ctx.markers.filter(x=>x[0]<at),right=ctx.markers.filter(x=>x[0]>=at);
+   function part(title,items,marker){
+    return box('editCard',mini(title+' · '+items.length+T(' items',' 条')),para(marker?.[1]||T('No cited items. Original notes stay available.','没有对应条目。原始纪要仍可查看。')))
+   }
+   preview.replaceChildren(part(T('Before','前一场'),left,left.at(-1)),part(T('After','后一场'),right,right[0]));enabled()
+  }
+  pane.append(mini(T('Move between spoken lines. Times run from the start of the recording, without gaps between files.','按语句移动切分点。时间从录音开头算起，不含文件之间的空档。')),
+   box('splitBar',txt('00:00'),clock,txt(durationLabel(current.duration))),
+   box('splitChooser',back,range,next),preview,
+   mini(T('Items follow their first source line. Anything spanning the cut stays on the first side for review.','条目按最早引用的行归属。跨越切分点的条目留在前一场，标为待核对。')));
+  range.oninput=()=>{
+   const point=Number(range.value);
+   let lo=0,hi=ctx.cuts.length-1;
+   while(lo<hi){const m=(lo+hi)>>1;if(ctx.cuts[m]<point)lo=m+1;else hi=m}
+   update(lo>0&&point-ctx.cuts[lo-1]<ctx.cuts[lo]-point?lo-1:lo)
+  };
+  range.onkeydown=e=>{
+   const step=({ArrowLeft:-1,ArrowRight:1,ArrowDown:-1,ArrowUp:1})[e.key];
+   if(step){e.preventDefault();move(step)}
+  };
+  update(ctx.cuts.indexOf(at))
+ }
+ function draw(){
+  pane.replaceChildren();enabled();
+  for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+  if(mode==='merge')mergePane();
+  else if(mode==='split')splitPane();
+  else pane.append(card(current,mini(when(current))),para(T('Restore the meetings as they were immediately before this edit. Undoing a split restores both sides together.','恢复到这次修改前的分场方式。撤销拆分时两部分会一起恢复。')))
+ }
+ for(const [k,label] of [['merge',T('Merge','合并')],['split',T('Split','拆分')],['undo',T('Undo','撤销')]]){
+  if(k==='undo'&&!ctx.canUndo)continue;
+  const tab=btn('tab-'+k,label,()=>{mode=k;draw()});tab.dataset.mode=k;tabs.append(tab)
+ }
+ modal(T('Edit meetings','修正分场'),deck);
+ d.onclose=()=>{if(!d.open&&deck.isConnected){d.replaceChildren();d.onclose=null}};
+ draw()
 }
 
 let privacyDoc=null;
@@ -458,7 +884,7 @@ function accessList(){
  for(const [j,o] of r.page.entries()){
   const action=btn('grant'+j,T('Apply','应用'),()=>{const scope=val('scope'+j);
    const commit=()=>task(async()=>{
-    if(demo){demoSession.scope[o.id]=scope;refreshDemo()}
+    if(demo){demoSession.scope[o.id]=scope;demoSession.back=demoSession.groups=null;refreshDemo()}
     else{rev=await api('enroll',{id:o.id,scope,base:r.sha,offset:r.offset});memory=null}
     render()
    });
@@ -723,10 +1149,11 @@ document.addEventListener('keydown',e=>{
 (async()=>{
  try{
   if(demo){
-   newDemo();
+   newDemo(location.hash==='#split'?'split':location.hash==='#boundaries'?'merge':false);
    if(location.hash==='#settings')page='settings'
   }else await initLive();
   render();window.localPrefReady=true;
+  if(initial.standalone&&demoSession.example)editBoundaries();
   if(initial.standalone&&location.hash==='#history'){qtext='What was the Orchid launch budget?';runSearch(true)}
  }catch(e){$('content').replaceChildren(noResults(T('Could not open your workspace','无法打开工作区'),fault(e)));throw e}
 })()
