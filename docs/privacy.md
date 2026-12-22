@@ -1,0 +1,52 @@
+# Data and privacy
+
+[Home](../README.md) · [Setup](setup.md) · [Meeting library](guide.md)
+
+**Speech detection listens while armed.** It cannot tell a formal meeting from people passing by. Obtain agreement from everyone in range, ensure the device indicator is visible and pause when someone asks. The scheduling controls can narrow an authorized window. They cannot start one.
+
+## Data flow
+
+| Stage | What happens |
+| --- | --- |
+| Setup | The Mac downloads two checksum-pinned voice packages from the Python package host, unless cached. SSH carries the selected files to Pocket. The demo requires neither step. |
+| Detection | FFmpeg reads the microphone on Pocket. The detector keeps about four seconds of pre-roll in memory. A trigger can include audio from before the first detected word. |
+| Processing | Pocket writes meeting files and queue state under its desktop account. The application sends model requests to `127.0.0.1:80` on Pocket. A missing model does not redirect requests to an online provider. |
+| Transfer | Mac pulls a policy-filtered bundle over SSH. Notes-only mode includes a Markdown file, structured notes, minimal capture metadata and a manifest. The Mac creates a receipt after verification. |
+| Search | Approved passages and results are visible on the Mac during a query. Optional meeting memory keeps vectors, term hashes and indexing metadata on Pocket. They are sensitive derived data. |
+
+**At installation** the microphone is paused, library access is off and original audio is kept until removed. The recommended settings draft proposes a seven-day retention period, notes-only transfer and individual search approval. Review the entire draft before applying it.
+
+![Sample draft showing notes only and a seven-day retention period](images/settings.png)
+
+### What changing a rule does
+
+- A new recording saves its own policy. Export uses the narrower of the recorded scope and current transfer permission. A later change to full export cannot expand a notes-only capture.
+- Automatic expiry applies to the original audio of eligible processed meetings. Its clock starts when processing finishes. The expiry task runs periodically in the Pocket user session. An offline device, a pending job or a failed integrity check can delay removal.
+- Changing the retention draft does not retroactively rewrite previous meetings. Expiry leaves transcripts, notes and other metadata. Clearing an index leaves original files. Neither action removes copies on another device or its backups.
+- Transcripts and summaries can contain personal information or errors. Verify sensitive decisions before acting. Application-level disk encryption and secure erasure are outside this preview. Protect both accounts and exclude private folders from unwanted cloud synchronization.
+
+### File locations
+
+| Machine | Location |
+| --- | --- |
+| Pocket program and data | `~/.local/share/everrec24/`, with meetings in `store/meetings/` |
+| Pocket model API key | `~/.config/everrec24/token` with owner-only file access |
+| Pocket service definitions | `~/.config/systemd/user/everrec24-*` |
+| Mac app | `~/Applications/EverRec 24.app` |
+| Mac drafts, preferences and SSH alias | `~/Library/Application Support/EverRec24/` |
+| Mac meeting bundles and receipts | `~/EverRec 24/Meetings/` |
+| Optional Mac polling agent | `~/Library/LaunchAgents/local.everrec24.pull.plist` |
+
+## Pause or retire an installation
+
+On the Mac, run `python3 everrec.py pause` and check `python3 everrec.py status`. If the connection fails, use the visible Pocket control. Turn off scheduled pulls with `python3 everrec.py sync off`.
+
+To stop the idle services after confirming that processing has finished, run the following **on Pocket**.
+
+```sh
+systemctl --user stop everrec24-input.service everrec24-panel.service everrec24-processor.service
+```
+
+If you also intend to stop future retention checks, run `systemctl --user disable --now everrec24-expiry.timer` on Pocket. This leaves existing audio in place. Review retained files before removing the app, user units or its key. Move the complete program and data directory together if you need a backup. Never upload it to an issue.
+
+The application limits its own inference requests to loopback. These checks do not establish the network behavior of the whole operating system, firmware or other services. This project has not undergone an independent privacy audit.

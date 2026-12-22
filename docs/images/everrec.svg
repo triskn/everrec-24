@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 258" role="img" aria-labelledby="title detail">
+<title id="title">EverRec 24</title>
+<desc id="detail">Local meeting notes for Tiiny Pocket and Mac. Two bursts of speech, separated by a quiet interval.</desc>
+<defs>
+  <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#152722"/><stop offset="1" stop-color="#0f1c18"/></linearGradient>
+  <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".93" fill="#9cc5b8" opacity=".23"/></pattern>
+</defs>
+<rect width="1200" height="258" rx="22" fill="url(#paper)"/>
+<rect x="522" y="1" width="659" height="256" fill="url(#dots)"/>
+<g fill="none" stroke="#ff7042" stroke-linecap="round" stroke-width="8">
+  <path d="M57 107v16 M70 93v44 M83 77v76 M96 92v46 M109 104v22"/>
+</g>
+<g font-family="Helvetica, Arial, sans-serif">
+  <text x="136" y="141" font-size="86" letter-spacing="-5" fill="#fcfaf4" font-weight="700">EverRec</text>
+  <text x="458" y="102" font-size="36" fill="#ff8054" font-weight="700">24</text>
+  <text x="56" y="199" font-size="24" letter-spacing="-.3" fill="#e1ebe7">Local meeting notes for Tiiny Pocket and Mac</text>
+</g>
+<path d="M580 126H1149" stroke="#bbd0c7" stroke-dasharray="1 6" opacity=".65"/>
+<g stroke-width="4" stroke-linecap="round">
+<path d="M581 125.0V127.0" stroke="#fe8055"/>
+<path d="M588 124.9V127.1" stroke="#fe8055"/>
+<path d="M595 123.2V128.8" stroke="#fe8055"/>
+<path d="M602 120.3V131.7" stroke="#fe8055"/>
+<path d="M609 119.9V132.1" stroke="#fe8055"/>
+<path d="M616 114.0V138.0" stroke="#fe8055"/>
+<path d="M623 116.9V135.1" stroke="#fe8055"/>
+<path d="M630 117.2V134.8" stroke="#fe8055"/>
+<path d="M637 113.1V138.9" stroke="#fe8055"/>
+<path d="M644 116.4V135.6" stroke="#fe8055"/>
+<path d="M651 102.4V149.6" stroke="#fe8055"/>
+<path d="M658 93.2V158.8" stroke="#fe8055"/>
+<path d="M665 88.4V163.6" stroke="#fe8055"/>
+<path d="M672 62.3V189.7" stroke="#fe8055"/>
+<path d="M679 84.7V167.3" stroke="#fe8055"/>
+<path d="M686 81.2V170.8" stroke="#fe8055"/>
+<path d="M693 88.3V163.7" stroke="#fe8055"/>
+<path d="M700 108.4V143.6" stroke="#fe8055"/>
+<path d="M707 95.9V156.1" stroke="#fe8055"/>
+<path d="M714 99.8V152.2" stroke="#fe8055"/>
+<path d="M721 92.1V159.9" stroke="#fe8055"/>
+<path d="M728 82.2V169.8" stroke="#fe8055"/>
+<path d="M735 99.4V152.6" stroke="#fe8055"/>
+<path d="M742 87.7V164.3" stroke="#fe8055"/>
+<path d="M749 91.7V160.3" stroke="#fe8055"/>
+<path d="M756 100.5V151.5" stroke="#fe8055"/>
+<path d="M763 90.3V161.7" stroke="#fe8055"/>
+<path d="M770 109.0V143.0" stroke="#fe8055"/>
+<path d="M777 106.8V145.2" stroke="#fe8055"/>
+<path d="M784 110.2V141.8" stroke="#fe8055"/>
+<path d="M791 116.8V135.2" stroke="#fe8055"/>
+<path d="M798 111.5V140.5" stroke="#fe8055"/>
+<path d="M805 115.5V136.5" stroke="#fe8055"/>
+<path d="M812 118.5V133.5" stroke="#fe8055"/>
+<path d="M819 121.6V130.4" stroke="#fe8055"/>
+<path d="M826 125.1V126.9" stroke="#fe8055"/>
+<path d="M833 125.3V126.7" stroke="#fe8055"/>
+<path d="M840 125.5V126.5" stroke="#fe8055"/>
+<path d="M847 125.6V126.4" stroke="#fe8055"/>
+<path d="M854 125.2V126.8" stroke="#8edbc1"/>
+<path d="M861 125.5V126.5" stroke="#8edbc1"/>
+<path d="M868 125.3V126.7" stroke="#8edbc1"/>
+<path d="M875 125.3V126.7" stroke="#8edbc1"/>
+<path d="M882 125.5V126.5" stroke="#8edbc1"/>
+<path d="M889 125.3V126.7" stroke="#8edbc1"/>
+<path d="M896 125.5V126.5" stroke="#8edbc1"/>
+<path d="M903 125.1V126.9" stroke="#8edbc1"/>
+<path d="M910 121.9V130.1" stroke="#8edbc1"/>
+<path d="M917 117.7V134.3" stroke="#8edbc1"/>
+<path d="M924 95.3V156.7" stroke="#8edbc1"/>
+<path d="M931 89.4V162.6" stroke="#8edbc1"/>
+<path d="M938 98.1V153.9" stroke="#8edbc1"/>
+<path d="M945 98.2V153.8" stroke="#8edbc1"/>
+<path d="M952 108.3V143.7" stroke="#8edbc1"/>
+<path d="M959 93.3V158.7" stroke="#8edbc1"/>
+<path d="M966 83.4V168.6" stroke="#8edbc1"/>
+<path d="M973 95.8V156.2" stroke="#8edbc1"/>
+<path d="M980 73.5V178.5" stroke="#8edbc1"/>
+<path d="M987 96.0V156.0" stroke="#8edbc1"/>
+<path d="M994 101.2V150.8" stroke="#8edbc1"/>
+<path d="M1001 103.4V148.6" stroke="#8edbc1"/>
+<path d="M1008 112.1V139.9" stroke="#8edbc1"/>
+<path d="M1015 103.9V148.1" stroke="#8edbc1"/>
+<path d="M1022 107.0V145.0" stroke="#8edbc1"/>
+<path d="M1029 110.8V141.2" stroke="#8edbc1"/>
+<path d="M1036 104.9V147.1" stroke="#8edbc1"/>
+<path d="M1043 115.9V136.1" stroke="#8edbc1"/>
+<path d="M1050 113.7V138.3" stroke="#8edbc1"/>
+<path d="M1057 116.8V135.2" stroke="#8edbc1"/>
+<path d="M1064 121.2V130.8" stroke="#8edbc1"/>
+<path d="M1071 118.9V133.1" stroke="#8edbc1"/>
+<path d="M1078 118.7V133.3" stroke="#8edbc1"/>
+<path d="M1085 117.0V135.0" stroke="#8edbc1"/>
+<path d="M1092 118.7V133.3" stroke="#8edbc1"/>
+<path d="M1099 124.3V127.7" stroke="#8edbc1"/>
+<path d="M1106 124.9V127.1" stroke="#8edbc1"/>
+<path d="M1113 125.5V126.5" stroke="#8edbc1"/>
+<path d="M1120 125.5V126.5" stroke="#8edbc1"/>
+<path d="M1127 125.2V126.8" stroke="#8edbc1"/>
+<path d="M1134 125.5V126.5" stroke="#8edbc1"/>
+<path d="M1141 125.3V126.7" stroke="#8edbc1"/>
+</g>
+<path d="M581 197v6h236v-6 M900 197v6h240v-6" stroke="#9eafa8" stroke-width="1" opacity=".7" fill="none"/>
+<g font-family="monospace" font-size="13" letter-spacing="2" text-anchor="middle" fill="#b8d3c9">
+  <text x="699" y="227">MEETING 01</text><text x="1020" y="227">MEETING 02</text>
+</g>
+</svg>

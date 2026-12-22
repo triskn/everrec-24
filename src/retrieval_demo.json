@@ -1,0 +1,3671 @@
+{
+  "version": "semantic-1",
+  "corpus_sha": "4517e75616b3fed47d613d8dbf483ebd1f8ea7c32f4fd3a2a6b0058ff7296423",
+  "docs": 56,
+  "questions": [
+    {
+      "category": "exact",
+      "q": "ZX-418",
+      "targets": [
+        [
+          2,
+          4
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 1,
+          "picks": [
+            [
+              2,
+              4
+            ],
+            [
+              9,
+              3
+            ]
+          ],
+          "found": 2
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              2,
+              4
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              2,
+              4
+            ]
+          ],
+          "found": 1
+        }
+      }
+    },
+    {
+      "category": "exact",
+      "q": "ZX-481",
+      "targets": [
+        [
+          9,
+          3
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 1,
+          "picks": [
+            [
+              9,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "found": 2
+        },
+        "semantic": {
+          "rank": 14,
+          "picks": [
+            [
+              2,
+              4
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              9,
+              3
+            ]
+          ],
+          "found": 1
+        }
+      }
+    },
+    {
+      "category": "exact",
+      "q": "RN-174",
+      "targets": [
+        [
+          5,
+          3
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 1,
+          "picks": [
+            [
+              5,
+              3
+            ]
+          ],
+          "found": 1
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              5,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              5,
+              3
+            ]
+          ],
+          "found": 1
+        }
+      }
+    },
+    {
+      "category": "exact",
+      "q": "London microphones Grace",
+      "targets": [
+        [
+          0,
+          4
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 1,
+          "picks": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              4
+            ]
+          ],
+          "found": 8
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "exact",
+      "q": "Ravi network report",
+      "targets": [
+        [
+          0,
+          5
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 1,
+          "picks": [
+            [
+              0,
+              5
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "found": 4
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              0,
+              5
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              0,
+              5
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              1,
+              7
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "exact",
+      "q": "Boston projector Thursday",
+      "targets": [
+        [
+          1,
+          6
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 1,
+          "picks": [
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "found": 5
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "found": 6
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "found": 8
+        }
+      }
+    },
+    {
+      "category": "exact",
+      "q": "Canada payment page",
+      "targets": [
+        [
+          6,
+          2
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 1,
+          "picks": [
+            [
+              6,
+              2
+            ]
+          ],
+          "found": 1
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              6,
+              2
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "found": 11
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              6,
+              2
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "found": 11
+        }
+      }
+    },
+    {
+      "category": "exact",
+      "q": "Cedar Birch annual fees",
+      "targets": [
+        [
+          5,
+          1
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 1,
+          "picks": [
+            [
+              5,
+              1
+            ]
+          ],
+          "found": 1
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              5,
+              1
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              5,
+              1
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "exact",
+      "q": "Dublin urgent tickets",
+      "targets": [
+        [
+          3,
+          1
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 1,
+          "picks": [
+            [
+              3,
+              1
+            ]
+          ],
+          "found": 1
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "exact",
+      "q": "Mia logo",
+      "targets": [
+        [
+          7,
+          3
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 1,
+          "picks": [
+            [
+              7,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "found": 2
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              7,
+              3
+            ]
+          ],
+          "found": 1
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              7,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "found": 2
+        }
+      }
+    },
+    {
+      "category": "exact",
+      "q": "staff badges August 31",
+      "targets": [
+        [
+          4,
+          1
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 1,
+          "picks": [
+            [
+              4,
+              1
+            ]
+          ],
+          "found": 1
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              4,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              4,
+              1
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "exact",
+      "q": "Oliver procurement",
+      "targets": [
+        [
+          5,
+          3
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 1,
+          "picks": [
+            [
+              5,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "found": 3
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              5,
+              3
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              9,
+              1
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              5,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "paraphrase",
+      "q": "How much can we spend on postage for the pilot?",
+      "targets": [
+        [
+          0,
+          3
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 4,
+          "picks": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "found": 7
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "paraphrase",
+      "q": "Who passes the spending plan to the accounting department?",
+      "targets": [
+        [
+          1,
+          8
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [
+            [
+              3,
+              0
+            ]
+          ],
+          "found": 1
+        },
+        "semantic": {
+          "rank": 3,
+          "picks": [
+            [
+              5,
+              0
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 4,
+          "picks": [
+            [
+              3,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "paraphrase",
+      "q": "What needs to happen before people in the queue hear back?",
+      "targets": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [
+            [
+              3,
+              0
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              5,
+              4
+            ]
+          ],
+          "found": 4
+        },
+        "semantic": {
+          "rank": 10,
+          "picks": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 13,
+          "picks": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              6,
+              2
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "paraphrase",
+      "q": "Which platform is being held back until the app stops failing?",
+      "targets": [
+        [
+          2,
+          1
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 4,
+          "picks": [
+            [
+              6,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          "found": 5
+        },
+        "semantic": {
+          "rank": 2,
+          "picks": [
+            [
+              6,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "found": 13
+        },
+        "hybrid": {
+          "rank": 2,
+          "picks": [
+            [
+              6,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "found": 16
+        }
+      }
+    },
+    {
+      "category": "paraphrase",
+      "q": "Can someone get their money back without asking a manager?",
+      "targets": [
+        [
+          3,
+          2
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 2,
+          "picks": [
+            [
+              8,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              6,
+              2
+            ]
+          ],
+          "found": 3
+        },
+        "semantic": {
+          "rank": 25,
+          "picks": [
+            [
+              1,
+              4
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 2,
+          "picks": [
+            [
+              8,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "paraphrase",
+      "q": "When will colleagues lose entry to the previous premises?",
+      "targets": [
+        [
+          4,
+          1
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 3,
+          "picks": [
+            [
+              7,
+              1
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "found": 10
+        },
+        "semantic": {
+          "rank": 2,
+          "picks": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              4,
+              1
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "paraphrase",
+      "q": "Why did we replace our provider of disk space?",
+      "targets": [
+        [
+          5,
+          1
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "paraphrase",
+      "q": "Will shoppers still be able to buy without signing up?",
+      "targets": [
+        [
+          6,
+          1
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [
+            [
+              3,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              8,
+              2
+            ]
+          ],
+          "found": 13
+        },
+        "semantic": {
+          "rank": null,
+          "picks": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": null,
+          "picks": [
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "paraphrase",
+      "q": "What is the wet weather backup plan for filming?",
+      "targets": [
+        [
+          7,
+          2
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [
+            [
+              3,
+              0
+            ]
+          ],
+          "found": 1
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 2,
+          "picks": [
+            [
+              3,
+              0
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "paraphrase",
+      "q": "Where does a new joiner collect their computer?",
+      "targets": [
+        [
+          8,
+          2
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 1,
+          "picks": [
+            [
+              8,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              8,
+              0
+            ]
+          ],
+          "found": 16
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              8,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              8,
+              2
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "paraphrase",
+      "q": "How will broken parcels be sent back and within what time limit?",
+      "targets": [
+        [
+          9,
+          2
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 2,
+          "picks": [
+            [
+              1,
+              3
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "found": 13
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              9,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "found": 20
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              9,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "found": 26
+        }
+      }
+    },
+    {
+      "category": "paraphrase",
+      "q": "What did we change to lower the carbon footprint of freight?",
+      "targets": [
+        [
+          9,
+          1
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [
+            [
+              9,
+              0
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "found": 2
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": 3,
+          "picks": [
+            [
+              9,
+              0
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              9,
+              1
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "cross",
+      "q": "首批试点选了哪两个城市？",
+      "targets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 1,
+          "picks": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "found": 16
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              0,
+              1
+            ]
+          ],
+          "found": 1
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "found": 16
+        }
+      }
+    },
+    {
+      "category": "cross",
+      "q": "哪笔开支不算在活动经费内，还要额外批准？",
+      "targets": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 2,
+          "picks": [
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "found": 11
+        },
+        "semantic": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "hybrid": {
+          "rank": 2,
+          "picks": [
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "found": 11
+        }
+      }
+    },
+    {
+      "category": "cross",
+      "q": "活动可选的录像服务最后买了吗？",
+      "targets": [
+        [
+          1,
+          5
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": 1,
+          "picks": [
+            [
+              1,
+              5
+            ]
+          ],
+          "found": 1
+        },
+        "semantic": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              1,
+              5
+            ]
+          ],
+          "found": 1
+        }
+      }
+    },
+    {
+      "category": "cross",
+      "q": "免费试用的人比付费用户晚多久收到消息？",
+      "targets": [
+        [
+          2,
+          2
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "found": 10
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              2,
+              2
+            ]
+          ],
+          "found": 1
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "found": 11
+        }
+      }
+    },
+    {
+      "category": "cross",
+      "q": "美国放假时紧急工单由哪里接手？",
+      "targets": [
+        [
+          3,
+          1
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "semantic": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "hybrid": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        }
+      }
+    },
+    {
+      "category": "cross",
+      "q": "以后同事把自行车停在哪儿？",
+      "targets": [
+        [
+          4,
+          2
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              4,
+              2
+            ]
+          ],
+          "found": 1
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              4,
+              2
+            ]
+          ],
+          "found": 1
+        }
+      }
+    },
+    {
+      "category": "cross",
+      "q": "英国老客户续费时用什么货币结账？",
+      "targets": [
+        [
+          5,
+          2
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              5,
+              2
+            ]
+          ],
+          "found": 1
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              5,
+              2
+            ]
+          ],
+          "found": 1
+        }
+      }
+    },
+    {
+      "category": "cross",
+      "q": "下单时哪一项联系信息不用强制填写了？",
+      "targets": [
+        [
+          6,
+          4
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "semantic": {
+          "rank": 2,
+          "picks": [
+            [
+              6,
+              1
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "found": 2
+        },
+        "hybrid": {
+          "rank": 2,
+          "picks": [
+            [
+              6,
+              1
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "found": 2
+        }
+      }
+    },
+    {
+      "category": "cross",
+      "q": "海外版影片是加字幕还是配音？",
+      "targets": [
+        [
+          7,
+          1
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              7,
+              1
+            ]
+          ],
+          "found": 1
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              7,
+              1
+            ]
+          ],
+          "found": 1
+        }
+      }
+    },
+    {
+      "category": "cross",
+      "q": "哪个岗位暂缓招聘？",
+      "targets": [
+        [
+          8,
+          1
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "semantic": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "hybrid": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        }
+      }
+    },
+    {
+      "category": "cross",
+      "q": "谁来给实习生开通内部文档权限？",
+      "targets": [
+        [
+          8,
+          4
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "semantic": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "hybrid": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        }
+      }
+    },
+    {
+      "category": "cross",
+      "q": "怎么减少运送备件产生的碳排放？",
+      "targets": [
+        [
+          9,
+          1
+        ]
+      ],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "semantic": {
+          "rank": 1,
+          "picks": [
+            [
+              9,
+              1
+            ]
+          ],
+          "found": 1
+        },
+        "hybrid": {
+          "rank": 1,
+          "picks": [
+            [
+              9,
+              1
+            ]
+          ],
+          "found": 1
+        }
+      }
+    },
+    {
+      "category": "absent",
+      "q": "What is our lunar fuel allowance?",
+      "targets": [],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "semantic": {
+          "rank": null,
+          "picks": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": null,
+          "picks": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "absent",
+      "q": "谁负责采购新咖啡机？",
+      "targets": [],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "semantic": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "hybrid": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        }
+      }
+    },
+    {
+      "category": "absent",
+      "q": "Was the Paris lease renewed?",
+      "targets": [],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "semantic": {
+          "rank": null,
+          "picks": [
+            [
+              5,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": null,
+          "picks": [
+            [
+              5,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "found": 30
+        }
+      }
+    },
+    {
+      "category": "absent",
+      "q": "ZR-999",
+      "targets": [],
+      "runs": {
+        "keyword": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        },
+        "semantic": {
+          "rank": null,
+          "picks": [
+            [
+              2,
+              4
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "found": 30
+        },
+        "hybrid": {
+          "rank": null,
+          "picks": [],
+          "found": 0
+        }
+      }
+    }
+  ],
+  "library": {
+    "0-0": {
+      "title": "Pilot Office Selection and Logistics",
+      "text": "Grace convened the team to decide which offices would join the pilot, given equipment for only two of three locations. London and Mumbai were confirmed for the pilot, with Manchester deferred to the next round."
+    },
+    "0-1": {
+      "title": "Pilot Office Selection and Logistics",
+      "text": "London and Mumbai will join the pilot; Manchester is excluded this time."
+    },
+    "0-2": {
+      "title": "Pilot Office Selection and Logistics",
+      "text": "Supplier delivery is confirmed for Tuesday morning."
+    },
+    "0-3": {
+      "title": "Pilot Office Selection and Logistics",
+      "text": "Shipping cost must be kept below $800."
+    },
+    "0-4": {
+      "title": "Pilot Office Selection and Logistics",
+      "text": "Oliver · Check the microphones in London and send results to Grace before lunch on Monday. · Monday before lunch"
+    },
+    "0-5": {
+      "title": "Pilot Office Selection and Logistics",
+      "text": "Ravi · Send the network report. · Friday afternoon"
+    },
+    "0-6": {
+      "title": "Pilot Office Selection and Logistics",
+      "text": "Ravi · Have the Mumbai team in the office on Tuesday morning for the delivery. · Tuesday morning"
+    },
+    "1-0": {
+      "title": "Customer Workshop: Location, Budget, and Logistics",
+      "text": "The team chose Boston over Seattle for the customer workshop because 24 guests (18 confirmed plus 6 on the waiting list) would not fit in Seattle's 12-person room. The total budget is set at $1,200 for room and lunch, with travel costs separate and requiring prior approval."
+    },
+    "1-1": {
+      "title": "Customer Workshop: Location, Budget, and Logistics",
+      "text": "Workshop will be held in Boston, not Seattle, because the guest count (up to 24) exceeds Seattle's room capacity of 12."
+    },
+    "1-2": {
+      "title": "Customer Workshop: Location, Budget, and Logistics",
+      "text": "Seattle is kept on the list as a candidate for a future event."
+    },
+    "1-3": {
+      "title": "Customer Workshop: Location, Budget, and Logistics",
+      "text": "Invitations to the waiting list will not be sent until written confirmation from the venue is received."
+    },
+    "1-4": {
+      "title": "Customer Workshop: Location, Budget, and Logistics",
+      "text": "Total budget is $1,200, covering room and lunch; travel costs are separate and require prior approval."
+    },
+    "1-5": {
+      "title": "Customer Workshop: Location, Budget, and Logistics",
+      "text": "The optional video recording service will be skipped for this event."
+    },
+    "1-6": {
+      "title": "Customer Workshop: Location, Budget, and Logistics",
+      "text": "Oliver · Book the Boston room (includes projector, two microphones, and wireless internet; no extra equipment needed). · Thursday afternoon"
+    },
+    "1-7": {
+      "title": "Customer Workshop: Location, Budget, and Logistics",
+      "text": "Ravi · Email final invitations (including address and registration form link) once the booking is confirmed. · Friday morning"
+    },
+    "1-8": {
+      "title": "Customer Workshop: Location, Budget, and Logistics",
+      "text": "Grace · Send the approved budget to finance. · Wednesday afternoon"
+    },
+    "2-0": {
+      "title": "Atlas launch review",
+      "text": "The team reviewed launch readiness for Atlas and the release calendar."
+    },
+    "2-1": {
+      "title": "Atlas launch review",
+      "text": "Postpone the Android rollout until the crash rate drops below one percent. The iPhone release stays on schedule."
+    },
+    "2-2": {
+      "title": "Atlas launch review",
+      "text": "The launch announcement will go to paying customers first. Trial users will receive it one week later."
+    },
+    "2-3": {
+      "title": "Atlas launch review",
+      "text": "Nadia · Send the revised launch date to the regional sales leads. · Thursday at noon"
+    },
+    "2-4": {
+      "title": "Atlas launch review",
+      "text": "Owen · Reproduce defect ZX-418 on devices with 4 GB of RAM. · Friday"
+    },
+    "3-0": {
+      "title": "Support operations",
+      "text": "Customer care needs a coverage plan for the public holiday."
+    },
+    "3-1": {
+      "title": "Support operations",
+      "text": "Route urgent tickets to Dublin while the US office is closed."
+    },
+    "3-2": {
+      "title": "Support operations",
+      "text": "Standard refunds can now be issued without supervisor approval up to fifty dollars."
+    },
+    "3-3": {
+      "title": "Support operations",
+      "text": "Grace · Publish the escalation rota in the support handbook. · Tuesday evening"
+    },
+    "3-4": {
+      "title": "Support operations",
+      "text": "Ben · Check that the help centre shows the new refund policy. · Monday morning"
+    },
+    "4-0": {
+      "title": "Facilities check-in",
+      "text": "The office move and access arrangements were reviewed."
+    },
+    "4-1": {
+      "title": "Facilities check-in",
+      "text": "Staff badges will stop opening the old building at midnight on August 31."
+    },
+    "4-2": {
+      "title": "Facilities check-in",
+      "text": "The bike store is moving to the lower level beside the elevators."
+    },
+    "4-3": {
+      "title": "Facilities check-in",
+      "text": "Nadia · Collect the keys from departing contractors. · Wednesday"
+    },
+    "4-4": {
+      "title": "Facilities check-in",
+      "text": "Mia · Order three replacement projectors for the large conference rooms. · Friday"
+    },
+    "5-0": {
+      "title": "Commercial renewals",
+      "text": "The team discussed supplier contracts and an enterprise renewal."
+    },
+    "5-1": {
+      "title": "Commercial renewals",
+      "text": "Switch the storage supplier from Cedar to Birch because Cedar increased annual fees."
+    },
+    "5-2": {
+      "title": "Commercial renewals",
+      "text": "Keep invoicing in pounds for existing UK customers. New accounts will be billed in euros."
+    },
+    "5-3": {
+      "title": "Commercial renewals",
+      "text": "Oliver · Send renewal quote RN-174 to procurement. · Tuesday afternoon"
+    },
+    "5-4": {
+      "title": "Commercial renewals",
+      "text": "Leo · Review the termination clause before countersigning the contract. · June 18"
+    },
+    "6-0": {
+      "title": "Website experiment readout",
+      "text": "The checkout changes were assessed against purchase completion."
+    },
+    "6-1": {
+      "title": "Website experiment readout",
+      "text": "Keep guest checkout because forcing account creation reduced sales."
+    },
+    "6-2": {
+      "title": "Website experiment readout",
+      "text": "Roll back the new payment page in Canada due to higher card rejection rates."
+    },
+    "6-3": {
+      "title": "Website experiment readout",
+      "text": "Ben · Compare mobile and desktop basket abandonment by country. · Next Monday"
+    },
+    "6-4": {
+      "title": "Website experiment readout",
+      "text": "Aisha · Remove the compulsory phone number field from the order form. · Friday afternoon"
+    },
+    "7-0": {
+      "title": "Studio planning",
+      "text": "The creative team assigned work for next month’s campaign."
+    },
+    "7-1": {
+      "title": "Studio planning",
+      "text": "The film will use subtitles in place of a voice-over for the overseas release."
+    },
+    "7-2": {
+      "title": "Studio planning",
+      "text": "Move the outdoor shoot indoors if rain is forecast."
+    },
+    "7-3": {
+      "title": "Studio planning",
+      "text": "Mia · Secure permission to use the customer logo in the final cut. · Monday afternoon"
+    },
+    "7-4": {
+      "title": "Studio planning",
+      "text": "Leo · Reserve two wireless microphones for the interview. · Tuesday"
+    },
+    "8-0": {
+      "title": "Hiring and onboarding",
+      "text": "Engineering reviewed headcount and new starter arrangements."
+    },
+    "8-1": {
+      "title": "Hiring and onboarding",
+      "text": "Pause recruitment for the second designer until the next financial quarter."
+    },
+    "8-2": {
+      "title": "Hiring and onboarding",
+      "text": "New employees will pick up laptops at reception on their first day."
+    },
+    "8-3": {
+      "title": "Hiring and onboarding",
+      "text": "Grace · Pair each new hire with an experienced colleague for the first month. · Thursday"
+    },
+    "8-4": {
+      "title": "Hiring and onboarding",
+      "text": "Ravi · Set up access to the internal wiki for the interns. · Monday afternoon"
+    },
+    "9-0": {
+      "title": "Supplier review",
+      "text": "Operations reviewed incoming orders and freight routing."
+    },
+    "9-1": {
+      "title": "Supplier review",
+      "text": "Send replacement parts by rail instead of air to reduce transport emissions."
+    },
+    "9-2": {
+      "title": "Supplier review",
+      "text": "The supplier will accept returns for damaged boxes within ten business days."
+    },
+    "9-3": {
+      "title": "Supplier review",
+      "text": "Owen · Confirm tracking code ZX-481 with the warehouse. · Friday at noon"
+    },
+    "9-4": {
+      "title": "Supplier review",
+      "text": "Aisha · Ask the carrier to waive the extra shipping charge. · Tuesday morning"
+    }
+  },
+  "score": {
+    "all": {
+      "n": 36,
+      "keyword": {
+        "top1": 15,
+        "top3": 19,
+        "mrr10": 0.4815
+      },
+      "semantic": {
+        "top1": 23,
+        "top3": 27,
+        "mrr10": 0.6926
+      },
+      "hybrid": {
+        "top1": 24,
+        "top3": 30,
+        "mrr10": 0.7523
+      }
+    },
+    "exact": {
+      "n": 12,
+      "keyword": {
+        "top1": 12,
+        "top3": 12,
+        "mrr10": 1.0
+      },
+      "semantic": {
+        "top1": 11,
+        "top3": 11,
+        "mrr10": 0.9167
+      },
+      "hybrid": {
+        "top1": 12,
+        "top3": 12,
+        "mrr10": 1.0
+      }
+    },
+    "paraphrase": {
+      "n": 12,
+      "keyword": {
+        "top1": 1,
+        "top3": 4,
+        "mrr10": 0.2361
+      },
+      "semantic": {
+        "top1": 6,
+        "top3": 9,
+        "mrr10": 0.6194
+      },
+      "hybrid": {
+        "top1": 5,
+        "top3": 9,
+        "mrr10": 0.5903
+      }
+    },
+    "cross": {
+      "n": 12,
+      "keyword": {
+        "top1": 2,
+        "top3": 3,
+        "mrr10": 0.2083
+      },
+      "semantic": {
+        "top1": 6,
+        "top3": 7,
+        "mrr10": 0.5417
+      },
+      "hybrid": {
+        "top1": 7,
+        "top3": 9,
+        "mrr10": 0.6667
+      }
+    }
+  },
+  "unknown": {
+    "keyword": 0,
+    "semantic": 3,
+    "hybrid": 2
+  },
+  "versus_keyword": {
+    "semantic": {
+      "gains": 10,
+      "losses": 2
+    },
+    "hybrid": {
+      "gains": 9,
+      "losses": 0
+    }
+  },
+  "timings": {
+    "rescan_ms": {
+      "keyword": 2.53,
+      "semantic": 1960.16,
+      "hybrid": 1930.65
+    },
+    "same_top3": {
+      "keyword": 6,
+      "semantic": 6,
+      "hybrid": 6
+    },
+    "kw_ms": 1.73,
+    "query_encode_ms": 64.67,
+    "docs_s": 2.049
+  },
+  "backend": "mps",
+  "extra": {
+    "corpus_sha": "4517e75616b3fed47d613d8dbf483ebd1f8ea7c32f4fd3a2a6b0058ff7296423",
+    "query_sha": "3964599ddccabb55e99793cdf02d9593839b1f172ee5ad9c0fc273137e3ac46a",
+    "score": {
+      "all": {
+        "n": 16,
+        "keyword": {
+          "top1": 8,
+          "top3": 11,
+          "returned": 14
+        },
+        "semantic": {
+          "top1": 10,
+          "top3": 11,
+          "returned": 15
+        },
+        "hybrid": {
+          "top1": 11,
+          "top3": 15,
+          "returned": 16
+        }
+      },
+      "exact": {
+        "n": 4,
+        "keyword": {
+          "top1": 4,
+          "top3": 4,
+          "returned": 4
+        },
+        "semantic": {
+          "top1": 4,
+          "top3": 4,
+          "returned": 4
+        },
+        "hybrid": {
+          "top1": 4,
+          "top3": 4,
+          "returned": 4
+        }
+      },
+      "paraphrase": {
+        "n": 8,
+        "keyword": {
+          "top1": 2,
+          "top3": 5,
+          "returned": 8
+        },
+        "semantic": {
+          "top1": 3,
+          "top3": 4,
+          "returned": 8
+        },
+        "hybrid": {
+          "top1": 3,
+          "top3": 7,
+          "returned": 8
+        }
+      },
+      "cross": {
+        "n": 4,
+        "keyword": {
+          "top1": 2,
+          "top3": 2,
+          "returned": 2
+        },
+        "semantic": {
+          "top1": 3,
+          "top3": 3,
+          "returned": 3
+        },
+        "hybrid": {
+          "top1": 4,
+          "top3": 4,
+          "returned": 4
+        }
+      },
+      "absent": {
+        "n": 4,
+        "keyword": {
+          "top1": 0,
+          "top3": 0,
+          "returned": 2
+        },
+        "semantic": {
+          "top1": 0,
+          "top3": 0,
+          "returned": 2
+        },
+        "hybrid": {
+          "top1": 0,
+          "top3": 0,
+          "returned": 2
+        }
+      }
+    },
+    "questions": [
+      {
+        "category": "exact",
+        "q": "Owen 4 GB",
+        "targets": [
+          [
+            2,
+            4
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": 1,
+            "picks": [
+              [
+                2,
+                4
+              ],
+              [
+                9,
+                3
+              ]
+            ],
+            "found": 2
+          },
+          "semantic": {
+            "rank": 1,
+            "picks": [
+              [
+                2,
+                4
+              ],
+              [
+                9,
+                3
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "found": 30
+          },
+          "hybrid": {
+            "rank": 1,
+            "picks": [
+              [
+                2,
+                4
+              ],
+              [
+                9,
+                3
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "found": 30
+          }
+        }
+      },
+      {
+        "category": "exact",
+        "q": "Grace escalation rota",
+        "targets": [
+          [
+            3,
+            3
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": 1,
+            "picks": [
+              [
+                3,
+                3
+              ],
+              [
+                8,
+                3
+              ],
+              [
+                0,
+                4
+              ]
+            ],
+            "found": 5
+          },
+          "semantic": {
+            "rank": 1,
+            "picks": [
+              [
+                3,
+                3
+              ],
+              [
+                1,
+                8
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "found": 30
+          },
+          "hybrid": {
+            "rank": 1,
+            "picks": [
+              [
+                3,
+                3
+              ],
+              [
+                1,
+                8
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "found": 30
+          }
+        }
+      },
+      {
+        "category": "exact",
+        "q": "countersigning June 18",
+        "targets": [
+          [
+            5,
+            4
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": 1,
+            "picks": [
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "found": 2
+          },
+          "semantic": {
+            "rank": 1,
+            "picks": [
+              [
+                5,
+                4
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            "found": 30
+          },
+          "hybrid": {
+            "rank": 1,
+            "picks": [
+              [
+                5,
+                4
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            "found": 30
+          }
+        }
+      },
+      {
+        "category": "exact",
+        "q": "Nadia contractors keys",
+        "targets": [
+          [
+            4,
+            3
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": 1,
+            "picks": [
+              [
+                4,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "found": 2
+          },
+          "semantic": {
+            "rank": 1,
+            "picks": [
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "found": 30
+          },
+          "hybrid": {
+            "rank": 1,
+            "picks": [
+              [
+                4,
+                3
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            "found": 30
+          }
+        }
+      },
+      {
+        "category": "paraphrase",
+        "q": "Who will tell our sales managers when the product is coming out?",
+        "targets": [
+          [
+            2,
+            3
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": 2,
+            "picks": [
+              [
+                6,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            "found": 12
+          },
+          "semantic": {
+            "rank": 24,
+            "picks": [
+              [
+                7,
+                0
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "found": 30
+          },
+          "hybrid": {
+            "rank": 1,
+            "picks": [
+              [
+                2,
+                3
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            "found": 30
+          }
+        }
+      },
+      {
+        "category": "paraphrase",
+        "q": "Do we have to rent sound equipment separately for the event?",
+        "targets": [
+          [
+            1,
+            6
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": 3,
+            "picks": [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "found": 4
+          },
+          "semantic": {
+            "rank": 6,
+            "picks": [
+              [
+                1,
+                5
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                1,
+                4
+              ]
+            ],
+            "found": 30
+          },
+          "hybrid": {
+            "rank": 3,
+            "picks": [
+              [
+                1,
+                5
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                6
+              ]
+            ],
+            "found": 30
+          }
+        }
+      },
+      {
+        "category": "paraphrase",
+        "q": "How many new display units should we buy for the big rooms?",
+        "targets": [
+          [
+            4,
+            4
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": 1,
+            "picks": [
+              [
+                4,
+                4
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "found": 7
+          },
+          "semantic": {
+            "rank": 1,
+            "picks": [
+              [
+                4,
+                4
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "found": 30
+          },
+          "hybrid": {
+            "rank": 1,
+            "picks": [
+              [
+                4,
+                4
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "found": 30
+          }
+        }
+      },
+      {
+        "category": "paraphrase",
+        "q": "Is anyone checking what happens if we exit the agreement early?",
+        "targets": [
+          [
+            5,
+            4
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": null,
+            "picks": [
+              [
+                7,
+                2
+              ]
+            ],
+            "found": 1
+          },
+          "semantic": {
+            "rank": 28,
+            "picks": [
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "found": 30
+          },
+          "hybrid": {
+            "rank": 29,
+            "picks": [
+              [
+                7,
+                2
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                1
+              ]
+            ],
+            "found": 30
+          }
+        }
+      },
+      {
+        "category": "paraphrase",
+        "q": "Who will compare how often phone and PC users leave without finishing an order?",
+        "targets": [
+          [
+            6,
+            3
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": 3,
+            "picks": [
+              [
+                6,
+                4
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                6,
+                3
+              ]
+            ],
+            "found": 14
+          },
+          "semantic": {
+            "rank": 2,
+            "picks": [
+              [
+                6,
+                0
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                6,
+                4
+              ]
+            ],
+            "found": 30
+          },
+          "hybrid": {
+            "rank": 2,
+            "picks": [
+              [
+                6,
+                4
+              ],
+              [
+                6,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ],
+            "found": 30
+          }
+        }
+      },
+      {
+        "category": "paraphrase",
+        "q": "Who needs to check that reimbursement rules were updated online?",
+        "targets": [
+          [
+            3,
+            4
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": 1,
+            "picks": [
+              [
+                3,
+                4
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                4
+              ]
+            ],
+            "found": 8
+          },
+          "semantic": {
+            "rank": 5,
+            "picks": [
+              [
+                6,
+                2
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "found": 29
+          },
+          "hybrid": {
+            "rank": 1,
+            "picks": [
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "found": 30
+          }
+        }
+      },
+      {
+        "category": "paraphrase",
+        "q": "How long will someone more senior be paired with a recruit?",
+        "targets": [
+          [
+            8,
+            3
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": 5,
+            "picks": [
+              [
+                5,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "found": 17
+          },
+          "semantic": {
+            "rank": 1,
+            "picks": [
+              [
+                8,
+                3
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                1,
+                4
+              ]
+            ],
+            "found": 30
+          },
+          "hybrid": {
+            "rank": 2,
+            "picks": [
+              [
+                1,
+                5
+              ],
+              [
+                8,
+                3
+              ],
+              [
+                8,
+                2
+              ]
+            ],
+            "found": 30
+          }
+        }
+      },
+      {
+        "category": "paraphrase",
+        "q": "Can we get the delivery surcharge dropped?",
+        "targets": [
+          [
+            9,
+            4
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": null,
+            "picks": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                6
+              ]
+            ],
+            "found": 2
+          },
+          "semantic": {
+            "rank": 1,
+            "picks": [
+              [
+                9,
+                4
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "found": 30
+          },
+          "hybrid": {
+            "rank": 2,
+            "picks": [
+              [
+                0,
+                2
+              ],
+              [
+                9,
+                4
+              ],
+              [
+                0,
+                6
+              ]
+            ],
+            "found": 30
+          }
+        }
+      },
+      {
+        "category": "cross",
+        "q": "谁需要在周二上午到孟买办公室收货？",
+        "targets": [
+          [
+            0,
+            6
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": 1,
+            "picks": [
+              [
+                0,
+                6
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "found": 3
+          },
+          "semantic": {
+            "rank": 1,
+            "picks": [
+              [
+                0,
+                6
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                9,
+                3
+              ]
+            ],
+            "found": 3
+          },
+          "hybrid": {
+            "rank": 1,
+            "picks": [
+              [
+                0,
+                6
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                9,
+                3
+              ]
+            ],
+            "found": 5
+          }
+        }
+      },
+      {
+        "category": "cross",
+        "q": "候补名单上的人要等场地方提供什么？",
+        "targets": [
+          [
+            1,
+            3
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": 1,
+            "picks": [
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                5
+              ]
+            ],
+            "found": 9
+          },
+          "semantic": {
+            "rank": null,
+            "picks": [],
+            "found": 0
+          },
+          "hybrid": {
+            "rank": 1,
+            "picks": [
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                5
+              ]
+            ],
+            "found": 9
+          }
+        }
+      },
+      {
+        "category": "cross",
+        "q": "手机应用哪个版本会准时发布？",
+        "targets": [
+          [
+            2,
+            1
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": null,
+            "picks": [],
+            "found": 0
+          },
+          "semantic": {
+            "rank": 1,
+            "picks": [
+              [
+                2,
+                1
+              ]
+            ],
+            "found": 1
+          },
+          "hybrid": {
+            "rank": 1,
+            "picks": [
+              [
+                2,
+                1
+              ]
+            ],
+            "found": 1
+          }
+        }
+      },
+      {
+        "category": "cross",
+        "q": "送给采购部门的续约报价编号是什么？",
+        "targets": [
+          [
+            5,
+            3
+          ]
+        ],
+        "runs": {
+          "keyword": {
+            "rank": null,
+            "picks": [],
+            "found": 0
+          },
+          "semantic": {
+            "rank": 1,
+            "picks": [
+              [
+                5,
+                3
+              ],
+              [
+                9,
+                3
+              ]
+            ],
+            "found": 2
+          },
+          "hybrid": {
+            "rank": 1,
+            "picks": [
+              [
+                5,
+                3
+              ],
+              [
+                9,
+                3
+              ]
+            ],
+            "found": 2
+          }
+        }
+      },
+      {
+        "category": "absent",
+        "q": "Who signed the Berlin catering contract?",
+        "targets": [],
+        "runs": {
+          "keyword": {
+            "rank": null,
+            "picks": [
+              [
+                5,
+                4
+              ]
+            ],
+            "found": 1
+          },
+          "semantic": {
+            "rank": null,
+            "picks": [
+              [
+                5,
+                0
+              ],
+              [
+                1,
+                8
+              ],
+              [
+                1,
+                4
+              ]
+            ],
+            "found": 30
+          },
+          "hybrid": {
+            "rank": null,
+            "picks": [
+              [
+                5,
+                4
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                1,
+                8
+              ]
+            ],
+            "found": 30
+          }
+        }
+      },
+      {
+        "category": "absent",
+        "q": "What is the budget for a lunar launch?",
+        "targets": [],
+        "runs": {
+          "keyword": {
+            "rank": null,
+            "picks": [
+              [
+                1,
+                8
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "found": 15
+          },
+          "semantic": {
+            "rank": null,
+            "picks": [],
+            "found": 0
+          },
+          "hybrid": {
+            "rank": null,
+            "picks": [
+              [
+                1,
+                8
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "found": 15
+          }
+        }
+      },
+      {
+        "category": "absent",
+        "q": "下次年会的主持人是谁？",
+        "targets": [],
+        "runs": {
+          "keyword": {
+            "rank": null,
+            "picks": [],
+            "found": 0
+          },
+          "semantic": {
+            "rank": null,
+            "picks": [],
+            "found": 0
+          },
+          "hybrid": {
+            "rank": null,
+            "picks": [],
+            "found": 0
+          }
+        }
+      },
+      {
+        "category": "absent",
+        "q": "PH-648",
+        "targets": [],
+        "runs": {
+          "keyword": {
+            "rank": null,
+            "picks": [],
+            "found": 0
+          },
+          "semantic": {
+            "rank": null,
+            "picks": [
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                9,
+                0
+              ]
+            ],
+            "found": 30
+          },
+          "hybrid": {
+            "rank": null,
+            "picks": [],
+            "found": 0
+          }
+        }
+      }
+    ]
+  }
+}
