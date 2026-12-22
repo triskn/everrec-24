@@ -1,6 +1,6 @@
-# EverRec 24 v1.4.1 · Sample meeting notes
+# EverRec 24 v0.1.0 · Sample meeting notes
 
-Tiiny generated these summaries and action items from two synthetic English meetings during the deployment check. The pilot discussion repeats once in the source audio. The line numbers refer to the transcript segments in each sample.
+Tiiny generated these summaries and action items from two synthetic English meetings during a pre-release deployment check. The pilot discussion repeats once in the source audio. The line numbers refer to the transcript segments in each sample.
 
 [How we tested](testing.md) · [Back to the project](../README.md)
 

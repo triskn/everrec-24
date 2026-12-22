@@ -21,7 +21,7 @@ This opens a hidden WebKit view, loads the sample library and exits. It does not
 
 ## Prior Pocket 128S run
 
-The following measurements come from the 1.4.1 engine on a configured Pocket. It ran in a separate working directory with synthetic English audio while the real microphone stayed paused. The public setup script and new SSH alias handling were added afterward. A fresh hardware installation of this distribution remains unverified.
+These measurements came from an internal build on a configured Pocket before the public v0.1.0 release. It ran in a separate working directory with synthetic English audio while the real microphone stayed paused. The public setup script and new SSH alias handling were added afterward. A fresh hardware installation of this distribution remains unverified.
 
 | Check | Observation |
 | --- | --- |

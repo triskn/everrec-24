@@ -3,26 +3,26 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/triskn/everrec-24/releases/download/v1.4.1-preview.1/EverRec-24-demo.zip">Offline demo (49 KB ZIP)</a></strong>
+  <strong><a href="https://triskn.github.io/everrec-24/">Try the live demo →</a></strong>
   &nbsp; · &nbsp; <a href="docs/setup.md">Set up a Pocket</a>
   &nbsp; · &nbsp; <a href="docs/guide.md">User guide</a>
   &nbsp; · &nbsp; <a href="docs/privacy.md">Data and privacy</a>
   &nbsp; · &nbsp; <a href="docs/testing.md">Test results</a>
 </p>
 
-**EverRec 24** turns a Tiiny Pocket into a meeting recorder. Pocket detects speech, separates meetings, transcribes conversations and writes notes locally. Your Mac can collect just the notes over SSH when it reconnects. Audio and transcripts can stay on the device.
+**EverRec 24 · v0.1.0** turns a Tiiny Pocket into a meeting recorder. Pocket detects speech, separates meetings, transcribes conversations and writes notes locally. Your Mac can collect just the notes over SSH when it reconnects. Audio and transcripts can stay on the device.
 
-**Which budget did we actually approve?** Three meetings mentioned three different numbers. Open the sample library, choose **Try a sample question** and ask **What was the Orchid launch budget?** Follow the decision from $8,000 to $12,000 to the final $9,500. Select any entry to read the source note.
+**Which budget did we actually approve?** Three meetings mentioned three different numbers. [Open the decision timeline](https://triskn.github.io/everrec-24/#history) for **What was the Orchid launch budget?** Follow the decision from $8,000 to $12,000 to the final $9,500. Select any entry to read the source note.
 
-[![English sample library showing three dated budget decisions and the final sign-off](docs/images/history.png)](docs/images/history.png)
+[![English sample library showing three dated budget decisions and the final sign-off](docs/images/history.png)](https://triskn.github.io/everrec-24/#history)
 
 ## Try it in a minute
 
-1. [Download the demo](https://github.com/triskn/everrec-24/releases/download/v1.4.1-preview.1/EverRec-24-demo.zip), unzip it and double-click **EverRec 24.html**. You can also [inspect the source](demo.html).
+1. [Open EverRec in your browser](https://triskn.github.io/everrec-24/). No account, installation or microphone required.
 2. Explore **13 synthetic meetings**. Choose **Action items** to see who owns each task. Select a result to see its context.
 3. Open **Settings** and try **Notes only**. Changes in the preview disappear when you reload.
 
-The demo works offline with no account, device or microphone. Sample questions replay saved results. Other queries use literal matching. [Take the illustrated tour →](docs/guide.md)
+The sample library runs in your browser. Sample questions replay saved results. Other queries use literal matching. For offline use, open [demo.html](demo.html) from a local copy of the project. [Take the illustrated tour →](docs/guide.md)
 
 ## Set up your own meeting room
 

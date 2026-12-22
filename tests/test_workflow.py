@@ -73,6 +73,9 @@ class Release(unittest.TestCase):
         self.assertIn('"standalone":true', html)
         self.assertIn("connect-src 'none'", html)
         self.assertNotIn("getUserMedia", html)
+        self.assertIn(f"const releaseVersion='{everrec.VERSION}';", html)
+        self.assertNotIn("localStorage", html)
+        self.assertNotIn("sessionStorage", html)
         self.assertEqual(len(data["notes"]), 13)
         for i, notes in enumerate(data["notes"], 1):
             self.assertEqual(notes[0]["id"], f"m{i:016x}-0000000000")

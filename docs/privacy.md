@@ -4,6 +4,10 @@
 
 **Speech detection listens while armed.** It cannot tell a formal meeting from people passing by. Obtain agreement from everyone in range, ensure the device indicator is visible and pause when someone asks. The scheduling controls can narrow an authorized window. They cannot start one.
 
+## Browser demo
+
+[The public demo](https://triskn.github.io/everrec-24/) loads one HTML file from GitHub Pages. Opening the site makes a normal request to GitHub. The demo uses only fictional meetings, keeps your input in the tab and has no microphone access, analytics or connection to a Pocket. Reloading the page resets the sample library. Use [demo.html](../demo.html) locally if you want to skip even the initial web request.
+
 ## Data flow
 
 | Stage | What happens |

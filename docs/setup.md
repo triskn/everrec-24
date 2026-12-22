@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [User guide](guide.md) · [Privacy](privacy.md)
 
-To try it before installing, [download the demo](https://github.com/triskn/everrec-24/releases/download/v1.4.1-preview.1/EverRec-24-demo.zip), unzip it and open **EverRec 24.html**. If you already have the source, open [demo.html](../demo.html) in the project folder. Both versions work offline.
+[Try the browser demo](https://triskn.github.io/everrec-24/) before installing. For fully offline use, open [demo.html](../demo.html) from the project folder. Both use the same sample library and require no microphone or Pocket.
 
 ## Before you install
 

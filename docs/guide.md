@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Install](setup.md) · [Data and privacy](privacy.md)
 
-[Download the offline demo](https://github.com/triskn/everrec-24/releases/download/v1.4.1-preview.1/EverRec-24-demo.zip), unzip it and open **EverRec 24.html**. Follow along with the same 13 sample meetings shown below. The demo never requests microphone access.
+[Open the interactive demo](https://triskn.github.io/everrec-24/) in your browser. Follow along with the same 13 sample meetings shown below. The demo never requests microphone access.
 
 In the Mac app, choose **View sample library**. Use **Exit sample library** before selecting **Load from Pocket** to work with your own notes.
 
@@ -16,7 +16,7 @@ Compare the screen with the [Pocket-generated example](example.md). The preview 
 
 ## 2. Follow a decision back to the meeting
 
-Open **Try a sample question** and choose **What was the Orchid launch budget?** The September approval covered one location. The October review added a second site. The November sign-off replaced the previous ceiling. Open that latest entry to check the final amount.
+[Follow the budget timeline](https://triskn.github.io/everrec-24/#history) or choose **What was the Orchid launch budget?** under **Try a sample question**. The September approval covered one location. The October review added a second site. The November sign-off replaced the previous ceiling. Open that latest entry to check the final amount.
 
 ![A three-step decision history for the Orchid launch](images/history.png)
 

@@ -1,0 +1,46 @@
+name: Publish browser demo
+on:
+  push:
+    branches: [main]
+    paths: [demo.html, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify the standalone library
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Stage the single public file
+        run: |
+          mkdir site
+          cp demo.html site/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy the demo to GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@v4

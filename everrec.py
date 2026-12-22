@@ -21,6 +21,7 @@ sys.path.insert(0, str(SRC))
 import ship
 from core import atom, check
 
+VERSION = "0.1.0"
 BUILD = BASE / "build"
 CACHE = BUILD / "packages"
 MAC = BUILD / "EverRec 24.app"
@@ -155,7 +156,7 @@ def build():
             CFBundleExecutable="EverRec24",
             CFBundleIdentifier="local.everrec24.studio",
             CFBundleVersion="1",
-            CFBundleShortVersionString="1.4.1",
+            CFBundleShortVersionString=VERSION,
             CFBundlePackageType="APPL",
             LSMinimumSystemVersion="13.0",
             NSHighResolutionCapable=True,
@@ -296,6 +297,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description="EverRec 24 · Local meeting notes for Pocket and Mac"
     )
+    parser.add_argument("--version", action="version", version=f"EverRec 24 {VERSION}")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("demo", help="Show the path to the standalone sample library")
     commands.add_parser("build", help="Build the Mac app without contacting Pocket")
