@@ -2,7 +2,9 @@
 
 [Home](../README.md) · [Install](setup.md) · [Data and privacy](privacy.md)
 
-Every image below uses the sample library. The browser demo runs from a single file and never requests microphone access. The Mac companion starts with **View sample library** and **Load from Pocket** as separate choices. Use **Exit sample library** before managing a real device.
+[Download the offline demo](https://github.com/triskn/everrec-24/releases/download/v1.4.1-preview.1/EverRec-24-demo.zip), unzip it and open **EverRec 24.html**. Follow along with the same 13 sample meetings shown below. The demo never requests microphone access.
+
+In the Mac app, choose **View sample library**. Use **Exit sample library** before selecting **Load from Pocket** to work with your own notes.
 
 ## 1. Catch up on a meeting
 

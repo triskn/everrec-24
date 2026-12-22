@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/triskn/everrec-24/raw/refs/heads/main/demo.html">Download the offline demo</a></strong>
+  <strong><a href="https://github.com/triskn/everrec-24/releases/download/v1.4.1-preview.1/EverRec-24-demo.zip">Offline demo (49 KB ZIP)</a></strong>
   &nbsp; · &nbsp; <a href="docs/setup.md">Set up a Pocket</a>
   &nbsp; · &nbsp; <a href="docs/guide.md">User guide</a>
   &nbsp; · &nbsp; <a href="docs/privacy.md">Data and privacy</a>
@@ -18,7 +18,7 @@
 
 ## Try it in a minute
 
-1. [Download demo.html](https://github.com/triskn/everrec-24/raw/refs/heads/main/demo.html) and open it in a browser. If you see source code, save the file as `demo.html` first.
+1. [Download the demo](https://github.com/triskn/everrec-24/releases/download/v1.4.1-preview.1/EverRec-24-demo.zip), unzip it and double-click **EverRec 24.html**. You can also [inspect the source](demo.html).
 2. Explore **13 synthetic meetings**. Choose **Action items** to see who owns each task. Select a result to see its context.
 3. Open **Settings** and try **Notes only**. Changes in the preview disappear when you reload.
 

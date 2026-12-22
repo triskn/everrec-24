@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [User guide](guide.md) · [Privacy](privacy.md)
 
-To explore the interface without installing anything, open [demo.html](../demo.html) from a local checkout. It contains its own icons and sample data.
+To try it before installing, [download the demo](https://github.com/triskn/everrec-24/releases/download/v1.4.1-preview.1/EverRec-24-demo.zip), unzip it and open **EverRec 24.html**. If you already have the source, open [demo.html](../demo.html) in the project folder. Both versions work offline.
 
 ## Before you install
 
@@ -29,15 +29,9 @@ Host pocket
     IdentitiesOnly yes
 ```
 
-Verify the server fingerprint with the device owner on first connection. Then check the desktop session without opening the microphone.
+Run `ssh pocket` on your Mac. On first connection, verify the server fingerprint with the device owner before accepting it. Once connected, type `exit` to return to the Mac.
 
-```sh
-ssh pocket
-# After verifying the host, exit the remote shell.
-exit
-```
-
-Run the remaining commands **on the Mac**.
+Run these commands **on the Mac**. The first checks the Pocket environment without opening the microphone.
 
 ```sh
 ssh -o BatchMode=yes -o StrictHostKeyChecking=yes pocket '/usr/bin/python3 --version && pactl list short sources && df -h "$HOME"'
