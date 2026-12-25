@@ -21,6 +21,12 @@ python3 everrec.py build
 
 This opens a hidden WebKit view, loads the sample library and checks merge, undo and split before exiting. It does not contact a Pocket. The app is locally signed. There is no notarized installer.
 
+## Multiple speakers and interruptions
+
+[Read the speaker study](speaker-tests.md) or [download the per-clip results](speaker-results.csv). The comparison uses the same 104 English files on two local ASR models and a second, 12-file script on Qwen. It separates word errors, anonymous grouping, assignment errors and timestamps that deserve a second listen.
+
+[Offline regression tests](../tests/test_speakers.py) cover fallbacks, local model selection, citation checks, mixed voices, edited timestamps and review prompts. The feature tests can use NumPy when available. They require neither a microphone nor a model service.
+
 ## Meeting edits on Pocket
 
 Three synthetic English clips (76.5 seconds total) went through Qwen3-ASR-1.7B and Qwen4-35B-A3B on a Tiiny Pocket. The Mac editor used an isolated library. Recording stayed paused. Only local model endpoints were available. One transcription request returned HTTP 500 on a rerun and succeeded on retry.
@@ -107,6 +113,7 @@ For the scale test, we expanded ten synthetic meetings with 990 generated, repet
 | [everrec.py](../everrec.py) | Build the app, check packages, pair and manage sync |
 | [device.py](../src/device.py) · [live.py](../src/live.py) · [panel.py](../src/panel.py) | Device services, recording windows and indicator |
 | [listen.py](../src/listen.py) · [worker.py](../src/worker.py) · [minutes.py](../src/minutes.py) | Speech boundaries, jobs and structured notes |
+| [voice_groups.py](../src/voice_groups.py) · [note_checks.py](../src/note_checks.py) | Per-meeting voice labels, field checks and optional listening prompts |
 | [inference.py](../src/inference.py) · [semantic.py](../src/semantic.py) | Local model adapters |
 | [privacy.py](../src/privacy.py) · [outbox.py](../src/outbox.py) · [sync.py](../src/sync.py) | Permission, export and pull |
 | [boundaries.py](../src/boundaries.py) | Local merge suggestions and reversible changes to the meeting library |

@@ -22,6 +22,14 @@
 
 ![Sample draft showing notes only and a seven-day retention period](images/settings.png)
 
+### Voices and review prompts
+
+The grouping step computes pitch and frequency features in memory on Pocket. It can compare adjacent audio blocks in one meeting. EverRec writes anonymous labels to the transcript and keeps no voice enrollment or cross-meeting profile. The original recording and its primary transcript remain sensitive. Their retention rules still apply.
+
+If [MOSS is already running](setup.md#optional-second-transcript), the app can send a whole local block of up to 150 seconds containing a cited task to that second model on Pocket. EverRec discards the second transcript after the check. It can save a review flag, a listening time and processing statistics in the notes. The two names in the public demo come from synthetic test data.
+
+**Notes only** may include these warnings and times. They do not grant permission to download audio. A disputed owner is withheld from the structured task, but the primary transcript, a summary or another passage may still mention a name. Field checks do not anonymize a meeting.
+
 ### Meeting edits
 
 The Mac receives approved summaries, note excerpts and available cut times over the existing SSH connection. Pocket reads line times locally. Editing needs no raw audio or transcript text on the Mac. A gap hint uses timing only. Opening an eligible comparison sends the two titles, short summaries and gap to the existing model on Pocket. Only you can confirm an edit.

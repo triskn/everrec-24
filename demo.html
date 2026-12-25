@@ -90,6 +90,23 @@
 .editDeck button:focus-visible{outline:2px solid #288564;outline-offset:2px}
 @media(max-width:520px){#modal{padding:16px;width:94vw}.splitPreview{grid-template-columns:1fr}.editCard{padding:10px}.editFooter button{font-size:12px}.editDeck{gap:10px}.dateline{flex-wrap:wrap}.editSessions{margin-left:0}}
 
+.sourceCheck{border:1px solid #e9d8bb;background:#fffaf1;color:#684110;border-radius:9px;margin-top:8px;line-height:1.5;min-width:0}
+.sourceCheck summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;padding:8px 12px;font-size:12.5px;font-weight:600}
+.sourceCheck summary::-webkit-details-marker{display:none}
+.sourceCheck summary:after{content:'+';margin-left:auto;font-size:15px;line-height:1}
+.sourceCheck[open] summary:after{content:'−'}
+.sourceCheck summary:focus-visible{outline:2px solid #27765d;border-radius:7px}
+.sourceCheck summary svg{color:#9c5800;margin:0;flex-shrink:0}
+.sourceCheck p{font-size:12.5px;line-height:1.5;margin:0;padding:0 12px 10px;color:#674e30}
+.audioCheck{margin-top:18px}.audioCheck .sourcePair strong{font-size:15px;line-height:1.4}.sourcePair{display:grid;grid-template-columns:1fr 1fr;margin:0 11px 8px;gap:8px}
+.sourcePair>div{background:white;border:1px solid #eee3d3;border-radius:6px;padding:9px 11px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.sourcePair span{font-size:11.5px;color:#69645b}
+.sourcePair strong{font-size:16px;color:#272c2b}
+.sourcePair+small{display:block;font-size:11px;padding:0 12px 11px;color:#79664f}
+.lineItem .taskNote{min-width:0;flex:1}
+.lineItem.flagged{align-items:flex-start;flex-wrap:wrap;gap:0 11px}
+.lineItem.flagged>.sourceCheck{width:calc(100% - 27px);margin-left:27px}
+@media(max-width:520px){.lineItem.flagged>.sourceCheck{margin-left:0;width:100%}.sourcePair>div{padding:7px}.sourcePair span{font-size:10.5px}}
 </style></head>
 <body spellcheck="false"><div id="desk"><aside id="side"></aside><main id="main"><header id="top"></header><div id="content"></div></main></div>
 <div id="status" role="status" hidden></div><div id="working" hidden></div><dialog id="modal"></dialog>
@@ -328,15 +345,50 @@ function collection(){
  const head=queried?(results.ask?'Related passages':'Results'):names()[page];
  return box('collection',box('row spread listTop',hdr(3,head),txt(String(total??items.length),'tabular')),group)
 }
+function checkPanel(x){
+ const flags=new Set(x.checks),conflict=flags.has('conflict');
+ const names=[];
+ if(conflict||flags.has('owner'))names.push('owner');
+ if(flags.has('deadline'))names.push('deadline');
+ if(flags.has('amount'))names.push('amount');
+ const what=names.join(' and ')||'source';
+ const d=h('details','sourceCheck',h('summary','',icon('triangle-alert',14),txt('Check '+what)));
+ if(conflict)d.append(para('Two local transcripts name different people. Check the original before assigning this task.'));
+ if(flags.has('owner'))d.append(para('The cited lines do not support the owner’s name. Check the original meeting before assigning this task.'));
+ if(flags.has('deadline'))d.append(para('The weekday could not be confirmed in the cited lines. Check the due date.'));
+ if(flags.has('amount'))d.append(para('Check this amount against the original discussion. The wording or currency may differ.'));
+ if(demo&&x.id==='example-4'&&conflict){
+  d.open=true;
+  d.append(box('sourcePair',box('',txt('Qwen3-ASR'),h('strong','','Mike')),box('',txt('MOSS'),h('strong','','Mark'))),
+   h('small','','Synthetic test · 00:07 · The script said Mark. No audio is included.'))
+ }
+ return d
+}
 function bodyRow(x,key,selectedRow,idx){
  const active=selectedRow?.kind!=='overview'&&x.text===selectedRow?.text&&selectedRow.kind===x.kind;
  const row=box('lineItem'+(active?' selectedLine':''));
  if(key==='todos'){
-  const fields=x.due?[x.due]:[],owner=x.owner||'',text=x.task||x.text;
+  const fields=x.due?[x.due]:[],owner=x.owner||'',original=x.task||x.text;
+  const trimDay=demo&&['example-4','example-5'].includes(x.id)&&x.due;
+  const text=trimDay?original.replace(/ (by|on) (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$/i,''):original;
   row.append(icon('square-check-big',16),box('taskNote',para(text),box('row person',owner?txt(owner,'assignee'):null,fields.length?box('row due',icon('calendar',13),txt(fields.join(' · '))):null)))
  }else row.append(txt(String(idx+1).padStart(2,'0'),'ordinal'),para(x.text));
  if(x.refs.length||x.review)row.append(titleHint(txt((x.review?'Review · ':'')+(x.part?'Part '+x.part+'  ':'')+(x.refs.length?'↳ '+x.refs.join(', '):''),x.review?'refs editOrigin warn':'refs'),'Line numbers in the original transcript'));
+ if(x.checks?.length){row.classList.add('flagged');row.append(checkPanel(x))}
  return row
+}
+function audioPanel(note){
+ const sample=demo&&note.id==='example-5';
+ const d=h('details','sourceCheck audioCheck',
+  h('summary','',icon('triangle-alert',14),txt('Check audio · '+note.audioChecks.map(x=>durationLabel(Math.floor(x/1000)*1000)).join(', '))),
+  para('A second transcript suggests a possible missed task. Review the original audio if it’s still available.'));
+ if(sample){
+  d.open=true;
+  d.append(box('sourcePair',box('',txt('In the notes'),h('strong','','Take the train to Denver')),
+   box('',txt('Also spoken at 00:09'),h('strong','','Deliver the samples'))),
+   h('small','','Synthetic test · Two voices started together. Only this demo shows the missing line. No audio is included.'))
+ }
+ return d
 }
 function showReader(){
  const panel=$('reader');panel.replaceChildren();
@@ -357,6 +409,7 @@ function showReader(){
   }
  }
  if(found)doc.append(para(found.text||'No cited items in this part. Open Edit meetings to view the original notes.','lead'));
+ if(found?.audioChecks?.length)doc.append(audioPanel(found));
  const units=new Map();
  for(const x of selected){
   if(x.kind==='overview')continue;
@@ -367,7 +420,14 @@ function showReader(){
   doc.append(box('noteSection',box('row sectionHead',icon(kind==='todos'?'list-todo':kind==='decisions'?'check-check':'file-text',17),hdr(2,k)),...all.map((x,i)=>bodyRow(x,kind,row,i))))
  }
  doc.append(box('row footNote',icon('file-text',14),txt(demo?'Synthetic notes for this preview':'Source notes on Pocket'),txt('·'),txt('Line references use ↳')));
- panel.append(doc)
+ panel.append(doc);
+ if(demo&&['example-4','example-5'].includes(found?.id)&&innerWidth<=960){
+  requestAnimationFrame(()=>{
+   const flagged=panel.querySelector('.lineItem.flagged,.audioCheck');
+   if(!flagged||!panel.isConnected)return;
+   flagged.scrollIntoView({block:'center',behavior:'instant'})
+  })
+ }
 }
 function libraryView(){
  const pageBody=box('library',searchBar()),browse=id('browse',box('browse'));
@@ -393,7 +453,7 @@ function libraryView(){
 }
 
 // Offline examples use a disposable library. No microphone, persistent store or model calls.
-// The Pocket replay contains three fictional notes, times and citations only.
+// The first three fixtures cover meeting edits. Two more replay synthetic speech checks.
 const editExamples=[
  {
   "starts": [
@@ -529,12 +589,15 @@ const editExamples=[
   ]
  }
 ];
+// Replay from a synthetic test. Only the sample includes the two names.
+editExamples.push({"starts":[320,2080,4560,7280,7520,9520,11520,13712,16032,16752,18672,21232,23712,26272],"duration":28534,"offset":86400,"title":"Launch planning and follow-ups","summary":"The team moved the launch from May to October. Six tasks came up. Two local transcripts disagree on who will order the badges.","decisions":[],"todos":[{"text":"Send the contract on Monday","owner":"Nina","due":"Monday","refs":[2]},{"text":"Order the badges by Tuesday","owner":null,"due":"Tuesday","refs":[4,5],"checks":["conflict"],"verify":true},{"text":"Check the cameras on Wednesday","owner":"Rose","due":"Wednesday","refs":[7]},{"text":"Deliver the samples on Thursday","owner":"David","due":"Thursday","refs":[9,10]},{"text":"Update the calendar by Friday","owner":"Linda","due":"Friday","refs":[12]},{"text":"Post the schedule on Saturday","owner":"Paul","due":"Saturday","refs":[14]}]});
+editExamples.push({"starts":[320,3120,6320,9120,12000,14240,15600],"duration":18585,"offset":86400,"title":"Workshop logistics and travel","summary":"The team chose Boston for the workshop and the train for the trip to Denver. Three tasks made it into the notes.","decisions":[{"text":"Hold the workshop in Boston this spring","refs":[2]},{"text":"Travel to Denver by train instead of bus","refs":[4]}],"todos":[{"text":"Send the contract on Monday","owner":"Nina","due":"Monday","refs":[1]},{"text":"Check the cameras on Wednesday","owner":"Rose","due":"Wednesday","refs":[3]},{"text":"Update the calendar by Friday","owner":"Linda","due":"Friday","refs":[5,6]}],"audioChecks":[9120]});
 function exampleMeetings(){
- const subset=demoSession.example==='split'?[2]:[1,0];
+ const subset=demoSession.example==='overlap'?[4]:demoSession.example==='review'?[3]:demoSession.example==='split'?[2]:[1,0];
  return subset.map(i=>{
   const m=editExamples[i],id='example-'+(i+1);
   const base={id,title:m.title,at:Date.UTC(2026,11,17,2)/1000+m.offset};
-  const rows=[{...base,kind:'overview',text:m.summary,refs:[],label:'',duration:m.duration,cuts:m.starts.slice(1)}];
+  const rows=[{...base,kind:'overview',text:m.summary,refs:[],label:'',duration:m.duration,cuts:m.starts.slice(1),audioChecks:m.audioChecks}];
   for(const kind of ['decisions','todos'])for(const item of m[kind]){
    const when=m.starts[Math.min(...item.refs)-1],until=m.starts[Math.max(...item.refs)-1];
    rows.push({...base,...item,kind,when,until,label:'',task:kind==='todos'?item.text:undefined})
@@ -578,10 +641,10 @@ function editSample(ctx,change){
   const last=d.back;d.groups=last.before;d.back=last.parent;refreshDemo();return last.focus
  }
  const old={before:d.groups.slice(),parent:d.back,focus:key};
- function group(lines,title,at,duration,roots,cuts,summary){
+ function group(lines,title,at,duration,roots,cuts,summary,audioChecks=[]){
   const id='preview-'+(++d.seq);
   const meta={id,title,at,edited:true};
-  const first={...meta,kind:'overview',text:summary,refs:[]};
+  const first={...meta,kind:'overview',text:summary,refs:[],audioChecks:audioChecks.slice(0,6)};
   return {roots,duration,cuts,rows:[first,...lines.map(x=>({...x,...meta}))]}
  }
  const newer=[];
@@ -590,7 +653,7 @@ function editSample(ctx,change){
   const x=first.rows[0],y=second.rows[0],offset=first.duration;
   const lines=[first,second].flatMap((g,n)=>g.rows.slice(1).map(r=>({...r,part:n+1,when:r.when+n*offset,until:r.until+n*offset})));
   const cuts=[...first.cuts,offset,...second.cuts.map(v=>v+offset)];
-  newer.push(group(lines,x.title+' / '+y.title,x.at,offset+second.duration,[...new Set([...first.roots,...second.roots])],cuts,[x.text,y.text].filter(Boolean).join(' · ')));
+  newer.push(group(lines,x.title+' / '+y.title,x.at,offset+second.duration,[...new Set([...first.roots,...second.roots])],cuts,[x.text,y.text].filter(Boolean).join(' · '),[...(x.audioChecks||[]),...(y.audioChecks||[]).map(t=>t+offset)]));
   d.groups=d.groups.filter((g,n)=>n!==i&&n!==j);d.groups.splice(Math.min(i,j),0,...newer)
  }else{
   const point=change.atMs;
@@ -598,11 +661,11 @@ function editSample(ctx,change){
   function segment(start,end){
    const lines=base.rows.slice(1).filter(r=>r.when>=start&&r.when<end)
     .map(r=>({...r,when:r.when-start,until:r.until-start,review:r.review||r.until>=end||!r.refs?.length}));
-   const cited=lines.filter(x=>!x.review).sort((a,b)=>a.when-b.when).map(x=>x.task||x.text);
+   const cited=lines.filter(x=>!x.review&&!x.checks?.length).sort((a,b)=>a.when-b.when).map(x=>x.task||x.text);
    const heading=(cited[0]||'').replace(/[.]$/,'');
    const title=(heading?(heading.length>86?heading.slice(0,85)+'…':heading)+' · ':'')+durationLabel(start);
    const cuts=ctx.cuts.filter(x=>x>start&&x<end).map(x=>x-start);
-   return group(lines,title,base.rows[0].at+start/1000,end-start,base.roots,cuts,cited.slice(0,2).join(' '))
+   return group(lines,title,base.rows[0].at+start/1000,end-start,base.roots,cuts,cited.slice(0,2).join(' '),(base.rows[0].audioChecks||[]).filter(t=>start<=t&&t<end).map(t=>t-start))
   }
   newer.push(segment(point,base.duration),segment(0,point));
   d.groups=d.groups.slice();d.groups.splice(i,1,...newer)
@@ -652,6 +715,8 @@ function boundaryDialog(ctx,base,seq){
  deck.append(mini(demo?sampleText:sourceText),foot);
  if(demo&&!demoSession.back){
   if(demoSession.example!=='merge')foot.append(btn('tryMerge','Try a suggested merge',()=>beginExample('merge'),'quiet small'));
+  if(demoSession.example==='review')foot.append(btn('tryOverlap','Check missed speech',()=>{if($('modal').open)$('modal').close();resetLibrary();newDemo('overlap');page='meetings';render()},'quiet small'));
+  if(demoSession.example!=='review')foot.append(btn('tryReview','Check an owner',()=>{if($('modal').open)$('modal').close();resetLibrary();newDemo('review');page='meetings';render()},'quiet small'));
   if(demoSession.example!=='split')foot.append(btn('trySplit','Try a split',()=>beginExample('split'),'quiet small'))
  }
  foot.append(confirm);
@@ -1143,11 +1208,11 @@ document.addEventListener('keydown',e=>{
 (async()=>{
  try{
   if(demo){
-   newDemo(location.hash==='#split'?'split':location.hash==='#boundaries'?'merge':false);
+   newDemo(location.hash==='#overlap'?'overlap':location.hash==='#review'?'review':location.hash==='#split'?'split':location.hash==='#boundaries'?'merge':false);
    if(location.hash==='#settings')page='settings'
   }else await initLive();
   render();window.localPrefReady=true;
-  if(initial.standalone&&demoSession.example)editBoundaries();
+  if(initial.standalone&&['split','merge'].includes(demoSession.example))editBoundaries();
   if(initial.standalone&&location.hash==='#history'){qtext='What was the Orchid launch budget?';runSearch(true)}
  }catch(e){$('content').replaceChildren(noResults('Could not open your workspace',fault(e)));throw e}
 })()

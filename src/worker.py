@@ -42,8 +42,12 @@ def transcribe(db, d):
     cap = read(d / "capture.json")
     check(sha(path) == cap["sha256"], "input_hash")
     status(db, d.name, "transcribing")
+    import voice_groups
+
+    voices = voice_groups.Session()
     chunks = []
     rows = []
+    display = []
     with wave.open(str(path), "rb") as f:
         n = f.getnframes()
         check(f.getparams()[:3] == (1, 2, 16000) and n == cap["samples"], "wav")
@@ -67,9 +71,18 @@ def transcribe(db, d):
             check(v["stats"]["seconds"] == count / 16000, "cached_block")
             tag = "" if n <= MAX_BLOCK else f"B{len(chunks) + 1}-"
             segs = ai.rows(v, pos / 16000, tag)
+            # Keep Qwen4's input unchanged. Only replace anonymous labels in the
+            # reader transcript, never the source words, citations or timestamps.
             rows.extend(segs)
+            grouped = voices.apply(raw, v)
+            display.extend(ai.rows(v, pos / 16000, tag, grouped) if grouped else segs)
             chunks.append(
-                {"offset": pos / 16000, "seconds": count / 16000, "text": v["transcript"]}
+                dict(
+                    offset=pos / 16000,
+                    seconds=count / 16000,
+                    text=v["transcript"],
+                    grouping="local" if grouped else "original",
+                )
             )
             pos += count
     for i, r in enumerate(rows, 1):
@@ -78,10 +91,15 @@ def transcribe(db, d):
         all(0 <= r["start"] <= r["end"] <= n / 16000 + 0.5 and r["text"].strip() for r in rows),
         "line_range",
     )
-    atom(d / "transcript.json", dict(id=d.name, chunks=chunks, rows=rows))
+    check(len(rows) == len(display), "grouping_mismatch")
+    for i, r in enumerate(display, 1):
+        r["id"] = i
+    atom(d / "transcript.json", dict(id=d.name, chunks=chunks, rows=display))
     atom(
         d / "transcript.txt",
-        "\n".join(f"[{clock(r['start'])}] {r['speaker']}  {r['text']}" for r in rows),
+        "\n".join(
+            f"[{clock(r['start'])}] {r['speaker']}  {r['text']}" for r in display
+        ),
     )
     status(db, d.name, "transcribed")
     return rows

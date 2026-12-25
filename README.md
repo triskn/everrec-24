@@ -12,17 +12,23 @@
 
 **EverRec 24 · v0.1.0** turns a Tiiny Pocket into a meeting recorder. Pocket detects speech, separates meetings, transcribes conversations and writes notes locally. Your Mac can collect just the notes over SSH when it reconnects. Audio and transcripts can stay on the device.
 
-**Which budget did we actually approve?** Three meetings mentioned three different numbers. [Open the decision timeline](https://triskn.github.io/everrec-24/#history) for **What was the Orchid launch budget?** Follow the decision from $8,000 to $12,000 to the final $9,500. Select any entry to read the source note.
+**Who’s ordering the badges?** In a test on Pocket, one local transcript said Mike and the other said Mark. The task and deadline agreed. EverRec kept “Order the badges by Tuesday” and left the owner blank. [Open the example →](https://triskn.github.io/everrec-24/#review)
 
-[![English sample library showing three dated budget decisions and the final sign-off](docs/images/history.png)](https://triskn.github.io/everrec-24/#history)
+[![The English demo shows Check owner on the badge order, with the two readings from a synthetic test](docs/images/owner-review.png)](https://triskn.github.io/everrec-24/#review)
 
 ## Try it in a minute
 
 1. [Open EverRec in your browser](https://triskn.github.io/everrec-24/). No account, installation or microphone required.
-2. Explore **13 synthetic meetings**. Choose **Action items** to see who owns each task. Select a result to see its context.
+2. Explore **13 sample meetings** or [follow a budget across three meetings](https://triskn.github.io/everrec-24/#history). Open any decision to read its source.
 3. Open **Settings** and try **Notes only**. Changes in the preview disappear when you reload.
 
-The sample library runs in your browser. Sample questions replay saved results. Other queries use literal matching. For offline use, open [demo.html](demo.html) from a local copy of the project. [Take the illustrated tour →](docs/guide.md)
+The browser uses fictional data. Linked examples add temporary records. Sample questions replay saved results. Other queries use literal matching. For offline use, open [demo.html](demo.html) from a local copy of the project. [Take the illustrated tour →](docs/guide.md)
+
+### What if two people speak at once?
+
+[At 00:09, one voice was discussing a train and another mentioned a delivery.](https://triskn.github.io/everrec-24/#overlap) The first transcript missed the delivery. With MOSS already running on Pocket, EverRec can flag a time to check. It leaves the missing sentence out of the notes. The two readings in the demos are there to explain the tests.
+
+For people taking turns, the local grouping step needs no extra model. On 28 reserved synthetic clips, it assigned **88.38%** of correctly matched words to the right anonymous voice, up from **58.14%**. On ten clips with a different script the change was smaller, from **59.66% to 67.39%**. Overlap can still hide whole sentences. [See results by voice count, missed tasks and false alarms →](docs/speaker-tests.md)
 
 ### What if the room goes quiet in the middle of a meeting?
 
@@ -54,12 +60,12 @@ Open **EverRec 24** in your home folder’s **Applications** directory. Review w
 | On Pocket | On your Mac |
 | --- | --- |
 | Silero VAD detects sustained speech during an authorized window. About 20 seconds of silence closes a meeting. | Choose a notes template, schedule and transfer policy. Review changes before applying them. |
-| Qwen3-ASR-1.7B produces timed text and speaker labels. Qwen4-35B-A3B extracts decisions and actions. | Pull verified files on demand, or enable a 45-second background check. Read Markdown in your favorite editor. |
+| Qwen3-ASR-1.7B produces timed text. EverRec groups similar voices within each meeting. Qwen4-35B-A3B extracts decisions and actions. | Pull verified files on demand, or enable a 45-second background check. Read Markdown in your favorite editor. |
 | Optional local search combines keywords and Qwen3-VL-Embedding-2B over the notes you approve. | Find the original passage, compare decisions across meetings or see when the evidence is insufficient. |
 
-### From discussion to follow-up
+### What did we finally agree on?
 
-[![Action items with owners and deadlines beside their source meeting](docs/images/actions.png)](docs/images/actions.png)
+[![Three dated budget decisions lead to the final sign-off in the sample library](docs/images/history.png)](https://triskn.github.io/everrec-24/#history)
 
 <table>
 <tr><td width="50%"><a href="docs/images/templates.png"><img src="docs/images/templates.png" alt="Note template with length controls and a layout preview"></a></td><td width="50%"><a href="docs/images/settings.png"><img src="docs/images/settings.png" alt="Recommended draft with Notes only and seven-day retention"></a></td></tr>

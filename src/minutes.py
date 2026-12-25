@@ -6,6 +6,7 @@ import re
 import time
 
 import brief
+import note_checks
 import inference as ai
 from core import ARTIFACTS, atom, check, clock, read, sha
 
@@ -176,10 +177,56 @@ def md(x):
     )
 
 
+def check_actions(d, notes, rows):
+    """Check citations first. MOSS is optional and receives only local PCM."""
+    import wave
+
+    checks = []
+    elapsed = 0.0
+    used = 0
+    state = "not_needed"
+    if any(t.get("refs") for t in notes.get("todos", [])):
+        wanted = {
+            j for t in notes["todos"] for j in t.get("refs", [])
+        }
+        times = [r["start"] for r in rows if r["id"] in wanted]
+        try:
+            chunks = read(d / "transcript.json")["chunks"]
+            with wave.open(str(d / "meeting.wav"), "rb") as f:
+                check(f.getparams()[:3] == (1, 2, 16000), "wav")
+                for chunk in chunks:
+                    offset = chunk["offset"]
+                    if not any(offset <= t < offset + chunk["seconds"] for t in times):
+                        continue
+                    count = round(chunk["seconds"] * 16000)
+                    check(0 < count <= 150 * 16000, "bad_block")
+                    f.setpos(round(offset * 16000))
+                    alt = ai.witness(f.readframes(count))
+                    if alt is None:
+                        state = "partial" if used else "not_running"
+                        break
+                    segments, spent = alt
+                    checks.extend((a + offset, b + offset, t) for a, b, t in segments)
+                    elapsed += spent
+                    used += 1
+                    state = "checked"
+        except Exception:
+            # An optional model or missing segment must never block the primary notes.
+            state = "partial" if used else "unavailable"
+    # Timestamps alone travel with the note. A second hypothesis must never
+    # silently create an action or become a searchable quote.
+    markers = note_checks.possible_gaps(notes, rows, checks)
+    if markers:
+        notes["audio_checks_ms"] = [int(round(t * 1000)) for t in markers]
+    note_checks.check_notes(notes, rows, checks)
+    notes["cross_check"] = dict(state=state, blocks=used, elapsed_s=round(elapsed, 4))
+
+
 def finalize(db, d, rows, call):
     with db:
         db.execute("UPDATE meetings SET state='summarizing' WHERE id=?", (d.name,))
     m = minutes(db, d, rows, call)
+    check_actions(d, m, rows)
     atom(d / "minutes.json", m)
     doc = [
         "# " + md(m["title"]),
@@ -188,6 +235,11 @@ def finalize(db, d, rows, call):
         "",
         "[Audio](meeting.wav) · [Transcript](transcript.txt)",
     ]
+    if m.get("audio_checks_ms"):
+        times = ", ".join(clock(t / 1000) for t in m["audio_checks_ms"])
+        doc.extend(["", "**Check audio** · " + times,
+                    "A second transcript suggests a possible missed task. "
+                    "Review the original audio if it is still available."])
     policy = m["policy"]
     doc.extend(
         [
@@ -215,7 +267,17 @@ def finalize(db, d, rows, call):
             ref = ", ".join(clock(rows[j - 1]["start"]) for j in x["refs"]) or "Check source"
             doc.append(
                 ("- [ ] " if cat == "todos" else "- ")
-                + " · ".join(md(q) for q in (x.get("owner"), x["text"], x.get("due"), ref) if q)
+                + " · ".join(
+                    md(q)
+                    for q in (
+                        note_checks.message(x),
+                        x.get("owner"),
+                        x["text"],
+                        x.get("due"),
+                        ref,
+                    )
+                    if q
+                )
             )
     atom(d / "minutes.md", "\n".join(doc))
     timing = [

@@ -36,6 +36,7 @@ POCKET = (
     SHARED
     + (
         "setup_vendor.py worker.py listen.py minutes.py inference.py live.py source.py "
+        "voice_groups.py note_checks.py "
         "panel.py outbox.py vault.py boundaries.py memory_index.py semantic.py support.py device.py "
         "lock.json Silero-LICENSE"
     ).split()

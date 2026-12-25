@@ -152,6 +152,7 @@ def document(row, name, files):
     check(not quotes or row["access"] == "text", "disabled")
     lines, titles, summaries, sections, decisions, todos = [], [], [], {}, [], []
     elapsed = 0
+    markers = []
     for n, (key, first, end, a, b) in enumerate(row["parts"], 1):
         load = files(row["sources"][key])
         if quotes:
@@ -162,6 +163,7 @@ def document(row, name, files):
                     )
         else:
             m = load(name)
+            markers.extend(elapsed + t - a for t in m.get("audio_checks_ms", []) if a <= t < b)
             cut = first != 1 or bool(end)
             excerpt = []
 
@@ -173,7 +175,7 @@ def document(row, name, files):
                         continue
                     flagged = cut and (not refs or (end and max(refs) >= end))
                     output.append(dict(x, part=n, source=key, review=bool(flagged)))
-                    if cut and x["text"] and not flagged:
+                    if cut and x["text"] and not flagged and not x.get("checks"):
                         excerpt.append((anchor, x["text"]))
 
             include(m.get("decisions", []), decisions)
@@ -204,6 +206,7 @@ def document(row, name, files):
         decisions=decisions,
         todos=todos,
         sections=[dict(label=k, items=v) for k, v in sections.items() if v],
+        **({"audio_checks_ms": markers[:6]} if markers else {}),
     )
 
 

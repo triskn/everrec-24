@@ -16,6 +16,12 @@
 
 This preview targets the specific built-in Pulse source in [device.py](../src/device.py). Different firmware, audio profiles or model API versions may require an adapter. Do not point the installer at a Pocket already running another recorder.
 
+### Optional second transcript
+
+Most users can leave the model setup above as it is. EverRec groups voices with NumPy and checks cited text on Pocket. If your Pocket already has `OpenMOSS-Team/MOSS-Transcribe-Diarize` and enough capacity to keep the required models running, start MOSS in TiinyOS before processing a meeting to enable an extra check. Leave MOSS stopped to skip it. No extra Mac preference is required.
+
+EverRec checks whether MOSS is running and sends only blocks with a cited task to the local model. It never starts or downloads MOSS. A failure can delay the note, then processing continues with the primary transcript. The `cross_check` field in `minutes.json` reports the state, blocks and model call time. Existing notes are unchanged. [See how to interpret the prompts](guide.md#when-the-name-or-the-wording-is-uncertain).
+
 ### Verify SSH once
 
 If your alias is already configured, skip the example. Otherwise adapt this entry in `~/.ssh/config` using the host, port, login and key you already use for your Pocket.

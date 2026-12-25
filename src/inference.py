@@ -64,7 +64,11 @@ def ready(which):
         raise Busy("model_not_ready")
 
 
-def recognize(raw):
+MOSS = "OpenMOSS-Team/MOSS-Transcribe-Diarize"
+
+
+def _recognition(raw, model_id):
+    check(model_id in (ASR, MOSS), "unapproved_model")
     f = io.BytesIO()
     with wave.open(f, "wb") as w:
         w.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
@@ -85,12 +89,51 @@ def recognize(raw):
     )
     head += f'--{sep}\r\nContent-Disposition: form-data; name="audio"; filename="meeting.wav"\r\nContent-Type: audio/wav\r\n\r\n'
     payload = head.encode() + f.getvalue() + f"\r\n--{sep}--\r\n".encode()
-    ready(ASR)
     start = time.time()
     result = request(
-        "/v1/asr/recognize?model=" + ASR, payload, "multipart/form-data; boundary=" + sep, 260
+        "/v1/asr/recognize?model=" + model_id,
+        payload,
+        "multipart/form-data; boundary=" + sep,
+        260,
     )
     spent = round(time.time() - start, 4)
+    return result, spent, start
+
+
+def witness(raw):
+    """Read only a running local model. Never start one or persist a second transcript."""
+    status = request("/api/v1/models/npu/status")
+    if not any(
+        m.get("model_id") == MOSS and m.get("status") == "running"
+        for m in status["models"]
+    ):
+        return None
+    result, spent, _ = _recognition(raw, MOSS)
+    check(
+        result.get("is_final")
+        and result["metadata"]["model_info"]["id"] == "moss_transcribe_diarize",
+        "unexpected_asr",
+    )
+    segments = result["channel"]["alternatives"][0].get("segments", [])
+    check(isinstance(segments, list) and len(segments) <= 2000, "bad_segments")
+    output = []
+    for seg in segments:
+        a, b = float(seg["start"]), float(seg["end"])
+        text = seg["text"]
+        check(
+            0 <= a <= b <= len(raw) / 32000 + 0.5
+            and isinstance(text, str)
+            and len(text) <= 4000,
+            "bad_segments",
+        )
+        if text.strip():
+            output.append((a, b, text))
+    return output, spent
+
+
+def recognize(raw):
+    ready(ASR)
+    result, spent, start = _recognition(raw, ASR)
     meta = result["metadata"]
     model = meta["model_info"]
     check(
@@ -134,7 +177,7 @@ def clean(t):
     return "".join(c.lower() for c in t if c.isalnum())
 
 
-def rows(block, offset=0, tag=""):
+def rows(block, offset=0, tag="", grouped=None):
     words = block["words"]
     text = block["transcript"]
     if not words:
@@ -163,11 +206,20 @@ def rows(block, offset=0, tag=""):
         ):
             continue
         label = tag + "S" + str(w["speaker"]) if w["speaker"] is not None else "Unknown"
+        display = label
+        if grouped is not None:
+            candidates = {x["speaker"] for x in grouped["words"][start : i + 1]}
+            # Keep row boundaries and source IDs stable for the notes and edits.
+            display = (
+                "V" + str(next(iter(candidates)) + 1)
+                if len(candidates) == 1
+                else "Unknown"
+            )
         result.append(
             dict(
                 start=round(offset + words[start]["start"], 3),
                 end=round(offset + w["end"], 3),
-                speaker=label,
+                speaker=display,
                 text="".join(pieces[start : i + 1]).strip(),
             )
         )

@@ -257,7 +257,10 @@ def detail(db, policy, q, v):
 
 def note(row, v):
     items = list(v.evidence(row, "notes", "all"))
-    todos = v.files(row)("minutes.json").get("todos", [])
+    record = v.files(row)("minutes.json")
+    if items and record.get("audio_checks_ms"):
+        items[0]["audioChecks"] = record["audio_checks_ms"]
+    todos = record.get("todos", [])
     for item, t in zip((x for x in items if x["kind"] == "todos"), todos):
         item.update(
             owner=str(t.get("owner") or "")[:140],

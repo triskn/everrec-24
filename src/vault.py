@@ -114,6 +114,7 @@ def evidence(row, access, kind):
             label=label[:70],
             text=body[:650],
             refs=refs[:8],
+            **({"checks": meta["checks"]} if meta.get("checks") else {}),
             seconds=offsets.get((meta.get("part"), refs[0])) if refs else None,
             **(
                 {"part": meta["part"], "review": bool(meta.get("review"))} if "part" in meta else {}

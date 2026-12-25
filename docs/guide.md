@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Install](setup.md) · [Data and privacy](privacy.md)
 
-[Open the interactive demo](https://triskn.github.io/everrec-24/) in your browser. Follow along with the same 13 sample meetings shown below. The demo never requests microphone access.
+[Open the interactive demo](https://triskn.github.io/everrec-24/) in your browser. Start with 13 sample meetings. Special examples add temporary entries until you leave the example. The demo never requests microphone access.
 
 In the Mac app, choose **View sample library**. Use **Exit sample library** before selecting **Load from Pocket** to work with your own notes.
 
@@ -21,6 +21,18 @@ Compare the screen with the [Pocket-generated example](example.md). The preview 
 ![A three-step decision history for the Orchid launch](images/history.png)
 
 For a follow-up list, choose **Action items**. Select Oliver's microphone check to see the surrounding discussion and deadline. Source line numbers help locate evidence. They do not guarantee correct wording or speaker attribution.
+
+### When the name or the wording is uncertain
+
+[Open the badge order](https://triskn.github.io/everrec-24/#review) and expand **Check owner**. The deadline is Tuesday. The task has no assignee because the two transcripts disagree. A name missing from the cited lines can also trigger this warning without a second model. **Check deadline** flags an unsupported weekday. **Check amount** leaves a specific monetary figure visible for you to verify. Search can still find flagged entries. Ask excludes those entries as evidence.
+
+![A task still due Tuesday with a disputed name](images/owner-review.png)
+
+[Open the overlap example](https://triskn.github.io/everrec-24/#overlap). **Check audio · 00:09** points to the time when two voices started together. In an original meeting, use the timestamp to review the recording if it is still available. This is a time hint, with no built-in playback. The demo alone shows both readings. Your Mac receives audio only if the transfer policy allows it.
+
+![The listening prompt points to 00:09 in a synthetic workshop meeting](images/overlap-review.png)
+
+The optional [second check](setup.md#optional-second-transcript) can miss mistakes and flag correct names. A blank field means you should confirm the detail before relying on it. Labels like V1 group similar voices in one meeting. They cannot identify a person by name. [How these checks performed →](speaker-tests.md)
 
 ## 3. Test a question with no answer
 

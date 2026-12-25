@@ -150,6 +150,8 @@ TEMPORAL = re.compile(
 
 
 def has_support(question, r):
+    if r.get("checks"):
+        return False
     q = norm(question)
     body = norm(r["text"])
     title = norm(r["title"])
