@@ -30,7 +30,7 @@ Choose **Was the Paris lease renewed?** Related passages may appear even when no
 
 ## 4. Set up the notes you want
 
-In **Settings → More options → Note template**, choose General meeting, Weekly check-in, Decision review, Customer interview, Sales follow-up or Retrospective. Select English or Chinese, choose a length and optionally add up to four fields. Try a field called *Budget exceptions* with the instruction *Include exclusions and approvals that the speakers explicitly mentioned.*
+In **Settings → More options → Note template**, choose General meeting, Weekly check-in, Decision review, Customer interview, Sales follow-up or Retrospective. Choose a length and optionally add up to four fields. Try a field called *Budget exceptions* with the instruction *Include exclusions and approvals that the speakers explicitly mentioned.*
 
 ![Template editor with a sample layout](images/templates.png)
 
@@ -62,4 +62,4 @@ The library combines existing summaries or previews cited items after a split. S
 
 ## Keyboard shortcuts
 
-Use **⌘ K** in the Mac app to focus search. Use **Escape** outside the search box to clear the current query. Switch between English and Chinese in the upper-right corner. The language of generated notes is a separate template setting.
+Use **⌘ K** in the Mac app to focus search. Use **Escape** outside the search box to clear the current query.

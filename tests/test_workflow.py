@@ -81,6 +81,17 @@ class Release(unittest.TestCase):
             self.assertEqual(notes[0]["id"], f"m{i:016x}-0000000000")
         self.assertIn("What was the Orchid launch budget?", data["runs"])
 
+    def test_english_library(self):
+        demo = (BASE / "demo.html").read_text()
+        fixture = (BASE / "src" / "retrieval_demo.json").read_text()
+        for content in (demo, fixture, (BASE / "src" / "Studio.swift").read_text()):
+            self.assertNotRegex(content, r"[\u3400-\u9fff]")
+        saved = json.loads(fixture)
+        self.assertEqual(len(saved["questions"]), 27)
+        self.assertEqual(len(saved["extra"]["questions"]), 15)
+        self.assertIn('lang="en"', demo)
+        self.assertNotIn('"zh"', demo)
+
     def test_safe_alias(self):
         self.assertIn("StrictHostKeyChecking=yes", ship.connection("pocket"))
         for invalid in ("-F", "-oProxyCommand", "room one", "pocket;cmd", "@host", ""):

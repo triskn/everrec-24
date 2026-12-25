@@ -1471,494 +1471,6 @@
       }
     },
     {
-      "category": "cross",
-      "q": "首批试点选了哪两个城市？",
-      "targets": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          1
-        ]
-      ],
-      "runs": {
-        "keyword": {
-          "rank": 1,
-          "picks": [
-            [
-              0,
-              1
-            ],
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              3
-            ]
-          ],
-          "found": 16
-        },
-        "semantic": {
-          "rank": 1,
-          "picks": [
-            [
-              0,
-              1
-            ]
-          ],
-          "found": 1
-        },
-        "hybrid": {
-          "rank": 1,
-          "picks": [
-            [
-              0,
-              1
-            ],
-            [
-              0,
-              0
-            ],
-            [
-              1,
-              3
-            ]
-          ],
-          "found": 16
-        }
-      }
-    },
-    {
-      "category": "cross",
-      "q": "哪笔开支不算在活动经费内，还要额外批准？",
-      "targets": [
-        [
-          1,
-          0
-        ],
-        [
-          1,
-          4
-        ]
-      ],
-      "runs": {
-        "keyword": {
-          "rank": 2,
-          "picks": [
-            [
-              1,
-              8
-            ],
-            [
-              1,
-              4
-            ],
-            [
-              1,
-              0
-            ]
-          ],
-          "found": 11
-        },
-        "semantic": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        },
-        "hybrid": {
-          "rank": 2,
-          "picks": [
-            [
-              1,
-              8
-            ],
-            [
-              1,
-              4
-            ],
-            [
-              1,
-              0
-            ]
-          ],
-          "found": 11
-        }
-      }
-    },
-    {
-      "category": "cross",
-      "q": "活动可选的录像服务最后买了吗？",
-      "targets": [
-        [
-          1,
-          5
-        ]
-      ],
-      "runs": {
-        "keyword": {
-          "rank": 1,
-          "picks": [
-            [
-              1,
-              5
-            ]
-          ],
-          "found": 1
-        },
-        "semantic": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        },
-        "hybrid": {
-          "rank": 1,
-          "picks": [
-            [
-              1,
-              5
-            ]
-          ],
-          "found": 1
-        }
-      }
-    },
-    {
-      "category": "cross",
-      "q": "免费试用的人比付费用户晚多久收到消息？",
-      "targets": [
-        [
-          2,
-          2
-        ]
-      ],
-      "runs": {
-        "keyword": {
-          "rank": null,
-          "picks": [
-            [
-              0,
-              3
-            ],
-            [
-              1,
-              8
-            ],
-            [
-              1,
-              4
-            ]
-          ],
-          "found": 10
-        },
-        "semantic": {
-          "rank": 1,
-          "picks": [
-            [
-              2,
-              2
-            ]
-          ],
-          "found": 1
-        },
-        "hybrid": {
-          "rank": 1,
-          "picks": [
-            [
-              2,
-              2
-            ],
-            [
-              0,
-              3
-            ],
-            [
-              1,
-              8
-            ]
-          ],
-          "found": 11
-        }
-      }
-    },
-    {
-      "category": "cross",
-      "q": "美国放假时紧急工单由哪里接手？",
-      "targets": [
-        [
-          3,
-          1
-        ]
-      ],
-      "runs": {
-        "keyword": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        },
-        "semantic": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        },
-        "hybrid": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        }
-      }
-    },
-    {
-      "category": "cross",
-      "q": "以后同事把自行车停在哪儿？",
-      "targets": [
-        [
-          4,
-          2
-        ]
-      ],
-      "runs": {
-        "keyword": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        },
-        "semantic": {
-          "rank": 1,
-          "picks": [
-            [
-              4,
-              2
-            ]
-          ],
-          "found": 1
-        },
-        "hybrid": {
-          "rank": 1,
-          "picks": [
-            [
-              4,
-              2
-            ]
-          ],
-          "found": 1
-        }
-      }
-    },
-    {
-      "category": "cross",
-      "q": "英国老客户续费时用什么货币结账？",
-      "targets": [
-        [
-          5,
-          2
-        ]
-      ],
-      "runs": {
-        "keyword": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        },
-        "semantic": {
-          "rank": 1,
-          "picks": [
-            [
-              5,
-              2
-            ]
-          ],
-          "found": 1
-        },
-        "hybrid": {
-          "rank": 1,
-          "picks": [
-            [
-              5,
-              2
-            ]
-          ],
-          "found": 1
-        }
-      }
-    },
-    {
-      "category": "cross",
-      "q": "下单时哪一项联系信息不用强制填写了？",
-      "targets": [
-        [
-          6,
-          4
-        ]
-      ],
-      "runs": {
-        "keyword": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        },
-        "semantic": {
-          "rank": 2,
-          "picks": [
-            [
-              6,
-              1
-            ],
-            [
-              6,
-              4
-            ]
-          ],
-          "found": 2
-        },
-        "hybrid": {
-          "rank": 2,
-          "picks": [
-            [
-              6,
-              1
-            ],
-            [
-              6,
-              4
-            ]
-          ],
-          "found": 2
-        }
-      }
-    },
-    {
-      "category": "cross",
-      "q": "海外版影片是加字幕还是配音？",
-      "targets": [
-        [
-          7,
-          1
-        ]
-      ],
-      "runs": {
-        "keyword": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        },
-        "semantic": {
-          "rank": 1,
-          "picks": [
-            [
-              7,
-              1
-            ]
-          ],
-          "found": 1
-        },
-        "hybrid": {
-          "rank": 1,
-          "picks": [
-            [
-              7,
-              1
-            ]
-          ],
-          "found": 1
-        }
-      }
-    },
-    {
-      "category": "cross",
-      "q": "哪个岗位暂缓招聘？",
-      "targets": [
-        [
-          8,
-          1
-        ]
-      ],
-      "runs": {
-        "keyword": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        },
-        "semantic": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        },
-        "hybrid": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        }
-      }
-    },
-    {
-      "category": "cross",
-      "q": "谁来给实习生开通内部文档权限？",
-      "targets": [
-        [
-          8,
-          4
-        ]
-      ],
-      "runs": {
-        "keyword": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        },
-        "semantic": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        },
-        "hybrid": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        }
-      }
-    },
-    {
-      "category": "cross",
-      "q": "怎么减少运送备件产生的碳排放？",
-      "targets": [
-        [
-          9,
-          1
-        ]
-      ],
-      "runs": {
-        "keyword": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        },
-        "semantic": {
-          "rank": 1,
-          "picks": [
-            [
-              9,
-              1
-            ]
-          ],
-          "found": 1
-        },
-        "hybrid": {
-          "rank": 1,
-          "picks": [
-            [
-              9,
-              1
-            ]
-          ],
-          "found": 1
-        }
-      }
-    },
-    {
       "category": "absent",
       "q": "What is our lunar fuel allowance?",
       "targets": [],
@@ -2003,28 +1515,6 @@
             ]
           ],
           "found": 30
-        }
-      }
-    },
-    {
-      "category": "absent",
-      "q": "谁负责采购新咖啡机？",
-      "targets": [],
-      "runs": {
-        "keyword": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        },
-        "semantic": {
-          "rank": null,
-          "picks": [],
-          "found": 0
-        },
-        "hybrid": {
-          "rank": null,
-          "picks": [],
-          "found": 0
         }
       }
     },
@@ -2340,21 +1830,21 @@
   },
   "score": {
     "all": {
-      "n": 36,
+      "n": 24,
       "keyword": {
-        "top1": 15,
-        "top3": 19,
-        "mrr10": 0.4815
+        "top1": 13,
+        "top3": 16,
+        "mrr10": 0.6181
       },
       "semantic": {
-        "top1": 23,
-        "top3": 27,
-        "mrr10": 0.6926
+        "top1": 17,
+        "top3": 20,
+        "mrr10": 0.7681
       },
       "hybrid": {
-        "top1": 24,
-        "top3": 30,
-        "mrr10": 0.7523
+        "top1": 17,
+        "top3": 21,
+        "mrr10": 0.7951
       }
     },
     "exact": {
@@ -2392,24 +1882,6 @@
         "top3": 9,
         "mrr10": 0.5903
       }
-    },
-    "cross": {
-      "n": 12,
-      "keyword": {
-        "top1": 2,
-        "top3": 3,
-        "mrr10": 0.2083
-      },
-      "semantic": {
-        "top1": 6,
-        "top3": 7,
-        "mrr10": 0.5417
-      },
-      "hybrid": {
-        "top1": 7,
-        "top3": 9,
-        "mrr10": 0.6667
-      }
     }
   },
   "unknown": {
@@ -2417,52 +1889,26 @@
     "semantic": 3,
     "hybrid": 2
   },
-  "versus_keyword": {
-    "semantic": {
-      "gains": 10,
-      "losses": 2
-    },
-    "hybrid": {
-      "gains": 9,
-      "losses": 0
-    }
-  },
-  "timings": {
-    "rescan_ms": {
-      "keyword": 2.53,
-      "semantic": 1960.16,
-      "hybrid": 1930.65
-    },
-    "same_top3": {
-      "keyword": 6,
-      "semantic": 6,
-      "hybrid": 6
-    },
-    "kw_ms": 1.73,
-    "query_encode_ms": 64.67,
-    "docs_s": 2.049
-  },
   "backend": "mps",
   "extra": {
     "corpus_sha": "4517e75616b3fed47d613d8dbf483ebd1f8ea7c32f4fd3a2a6b0058ff7296423",
-    "query_sha": "3964599ddccabb55e99793cdf02d9593839b1f172ee5ad9c0fc273137e3ac46a",
     "score": {
       "all": {
-        "n": 16,
+        "n": 12,
         "keyword": {
-          "top1": 8,
-          "top3": 11,
-          "returned": 14
+          "top1": 6,
+          "top3": 9,
+          "mrr10": 0.6139
         },
         "semantic": {
-          "top1": 10,
-          "top3": 11,
-          "returned": 15
+          "top1": 7,
+          "top3": 8,
+          "mrr10": 0.6556
         },
         "hybrid": {
-          "top1": 11,
-          "top3": 15,
-          "returned": 16
+          "top1": 7,
+          "top3": 11,
+          "mrr10": 0.7361
         }
       },
       "exact": {
@@ -2470,17 +1916,17 @@
         "keyword": {
           "top1": 4,
           "top3": 4,
-          "returned": 4
+          "mrr10": 1.0
         },
         "semantic": {
           "top1": 4,
           "top3": 4,
-          "returned": 4
+          "mrr10": 1.0
         },
         "hybrid": {
           "top1": 4,
           "top3": 4,
-          "returned": 4
+          "mrr10": 1.0
         }
       },
       "paraphrase": {
@@ -2488,53 +1934,17 @@
         "keyword": {
           "top1": 2,
           "top3": 5,
-          "returned": 8
+          "mrr10": 0.4208
         },
         "semantic": {
           "top1": 3,
           "top3": 4,
-          "returned": 8
+          "mrr10": 0.4833
         },
         "hybrid": {
           "top1": 3,
           "top3": 7,
-          "returned": 8
-        }
-      },
-      "cross": {
-        "n": 4,
-        "keyword": {
-          "top1": 2,
-          "top3": 2,
-          "returned": 2
-        },
-        "semantic": {
-          "top1": 3,
-          "top3": 3,
-          "returned": 3
-        },
-        "hybrid": {
-          "top1": 4,
-          "top3": 4,
-          "returned": 4
-        }
-      },
-      "absent": {
-        "n": 4,
-        "keyword": {
-          "top1": 0,
-          "top3": 0,
-          "returned": 2
-        },
-        "semantic": {
-          "top1": 0,
-          "top3": 0,
-          "returned": 2
-        },
-        "hybrid": {
-          "top1": 0,
-          "top3": 0,
-          "returned": 2
+          "mrr10": 0.6042
         }
       }
     },
@@ -3308,207 +2718,6 @@
         }
       },
       {
-        "category": "cross",
-        "q": "谁需要在周二上午到孟买办公室收货？",
-        "targets": [
-          [
-            0,
-            6
-          ]
-        ],
-        "runs": {
-          "keyword": {
-            "rank": 1,
-            "picks": [
-              [
-                0,
-                6
-              ],
-              [
-                0,
-                1
-              ],
-              [
-                0,
-                0
-              ]
-            ],
-            "found": 3
-          },
-          "semantic": {
-            "rank": 1,
-            "picks": [
-              [
-                0,
-                6
-              ],
-              [
-                0,
-                2
-              ],
-              [
-                9,
-                3
-              ]
-            ],
-            "found": 3
-          },
-          "hybrid": {
-            "rank": 1,
-            "picks": [
-              [
-                0,
-                6
-              ],
-              [
-                0,
-                2
-              ],
-              [
-                9,
-                3
-              ]
-            ],
-            "found": 5
-          }
-        }
-      },
-      {
-        "category": "cross",
-        "q": "候补名单上的人要等场地方提供什么？",
-        "targets": [
-          [
-            1,
-            3
-          ]
-        ],
-        "runs": {
-          "keyword": {
-            "rank": 1,
-            "picks": [
-              [
-                1,
-                3
-              ],
-              [
-                1,
-                2
-              ],
-              [
-                1,
-                5
-              ]
-            ],
-            "found": 9
-          },
-          "semantic": {
-            "rank": null,
-            "picks": [],
-            "found": 0
-          },
-          "hybrid": {
-            "rank": 1,
-            "picks": [
-              [
-                1,
-                3
-              ],
-              [
-                1,
-                2
-              ],
-              [
-                1,
-                5
-              ]
-            ],
-            "found": 9
-          }
-        }
-      },
-      {
-        "category": "cross",
-        "q": "手机应用哪个版本会准时发布？",
-        "targets": [
-          [
-            2,
-            1
-          ]
-        ],
-        "runs": {
-          "keyword": {
-            "rank": null,
-            "picks": [],
-            "found": 0
-          },
-          "semantic": {
-            "rank": 1,
-            "picks": [
-              [
-                2,
-                1
-              ]
-            ],
-            "found": 1
-          },
-          "hybrid": {
-            "rank": 1,
-            "picks": [
-              [
-                2,
-                1
-              ]
-            ],
-            "found": 1
-          }
-        }
-      },
-      {
-        "category": "cross",
-        "q": "送给采购部门的续约报价编号是什么？",
-        "targets": [
-          [
-            5,
-            3
-          ]
-        ],
-        "runs": {
-          "keyword": {
-            "rank": null,
-            "picks": [],
-            "found": 0
-          },
-          "semantic": {
-            "rank": 1,
-            "picks": [
-              [
-                5,
-                3
-              ],
-              [
-                9,
-                3
-              ]
-            ],
-            "found": 2
-          },
-          "hybrid": {
-            "rank": 1,
-            "picks": [
-              [
-                5,
-                3
-              ],
-              [
-                9,
-                3
-              ]
-            ],
-            "found": 2
-          }
-        }
-      },
-      {
         "category": "absent",
         "q": "Who signed the Berlin catering contract?",
         "targets": [],
@@ -3611,28 +2820,6 @@
       },
       {
         "category": "absent",
-        "q": "下次年会的主持人是谁？",
-        "targets": [],
-        "runs": {
-          "keyword": {
-            "rank": null,
-            "picks": [],
-            "found": 0
-          },
-          "semantic": {
-            "rank": null,
-            "picks": [],
-            "found": 0
-          },
-          "hybrid": {
-            "rank": null,
-            "picks": [],
-            "found": 0
-          }
-        }
-      },
-      {
-        "category": "absent",
         "q": "PH-648",
         "targets": [],
         "runs": {
@@ -3666,6 +2853,11 @@
           }
         }
       }
-    ]
+    ],
+    "unknown": {
+      "keyword": 2,
+      "semantic": 2,
+      "hybrid": 2
+    }
   }
 }

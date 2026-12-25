@@ -264,7 +264,7 @@ assert vault.handle(dict(op="privacy_status"))["paused"]
     def test_explicit_close_and_new_meeting_override_shared_subject(self):
         self.check_flow("""
 assert edits.distinct_sessions("The panel closed the session.", "They began a separate interview.")
-assert edits.distinct_sessions("本次面试已结束。", "开始下一场面试。")
+assert edits.distinct_sessions("The panel closed the interview.", "We began a new interview.")
 assert not edits.distinct_sessions("We concluded the meeting.", "Opening the remaining slide deck.")
 assert not edits.distinct_sessions("A brief interruption.", "They started a new call to finish the review.")
 rev=view(b)["revision"]

@@ -31,7 +31,7 @@ Three synthetic English clips (76.5 seconds total) went through Qwen3-ASR-1.7B a
 | Different subjects close together | Pocket recommended keeping the booking and payroll separate despite a shorter 75-second gap (0.702 s). Both suggestions required confirmation to change the library. |
 | [Payroll followed by warehouse safety](https://triskn.github.io/everrec-24/#split) | The test selected the speech timestamp at 19.177 s for a scripted change at 19.160 s. Nina’s spreadsheet stayed under payroll and Omar’s replacement ramp under safety. A person picks the cut in the editor. |
 
-The library went from three meetings to two after a merge, back to three after a split, then to two and three as we undid both edits. The original files matched their initial checksums. The screenshots show the Mac editor connected to the test library. The web demo replays those cases separately.
+The library went from three meetings to two after a merge, back to three after a split, then to two and three as we undid both edits. The original files matched their initial checksums. The screenshots show the English browser demo replaying the two saved Pocket results. You can try each edit separately.
 
 In a separate check with **18 scripted pairs of notes**, the local model handled 13 pairs (eight merge suggestions, five keep separate). Its median response time on Pocket was **0.703 s**, excluding SSH and human review. Explicit closing and opening cues kept three pairs separate. Time rules excluded one overlap and one gap over ten minutes.
 
@@ -89,12 +89,12 @@ For context, a separate early comparison used the same 287.17-second input on a 
 
 ### Searching the notes
 
-In a separate Mac test, we annotated acceptable passages in 56 entries from ten synthetic meetings. The [saved rankings](../src/retrieval_demo.json) let you check which passage appeared first. The main set included 12 exact queries, 12 English paraphrases and 12 Chinese queries against English notes. The second set used the same library with different questions. Each cell gives first-place hits followed by top-three hits on answerable queries.
+In a separate Mac test, we annotated acceptable passages in 56 entries from ten synthetic meetings. The [saved rankings](../src/retrieval_demo.json) let you check which passage appeared first. We rescored the English portion of the saved runs. The main set includes 12 exact queries and 12 paraphrases. The follow-up uses the same library with different questions. Each set also has three questions without an answer, excluded below. Each cell gives first-place hits followed by top-three hits on answerable queries.
 
 | Question set | Keyword | Semantic | Hybrid |
 | --- | ---: | ---: | ---: |
-| Main, 36 questions | 15 / 19 | 23 / 27 | 24 / 30 |
-| Follow-up, 16 questions | 8 / 11 | 10 / 11 | 11 / 15 |
+| Main, 24 questions | 13 / 16 | 17 / 20 | 17 / 21 |
+| Follow-up, 12 questions | 6 / 9 | 7 / 8 | 7 / 11 |
 
 Retrieval and answering are separate steps. On 20 additional questions, the evidence check withheld answers on all ten questions without support. It returned the expected passage on five of ten answerable questions and declined the other five.
 

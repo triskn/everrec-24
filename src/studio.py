@@ -178,9 +178,10 @@ def handle(req, transfer=rpc):
     if req["op"] in ("view_read", "view_save"):
         path = APP / "DeskPreferences.json"
         if req["op"] == "view_save":
-            check(req["language"] in ("en", "zh") and type(req["review"]) is bool, "invalid")
+            check(req["language"] == "en" and type(req["review"]) is bool, "invalid")
             atom(path, dict(language=req["language"], review=req["review"]))
-        return read(path) if path.is_file() else dict(language="en", review=False)
+        prefs = read(path) if path.is_file() else {}
+        return dict(language="en", review=prefs.get("review") is True)
     if req["op"] == "strategy_demo":
         return read(Path(__file__).resolve().with_name("retrieval_demo.json"))
     if req["op"] in ("strategy_read", "strategy_save"):

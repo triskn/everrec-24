@@ -62,7 +62,7 @@ Open **EverRec 24** in your home folder’s **Applications** directory. Review w
 [![Action items with owners and deadlines beside their source meeting](docs/images/actions.png)](docs/images/actions.png)
 
 <table>
-<tr><td width="50%"><a href="docs/images/templates.png"><img src="docs/images/templates.png" alt="Note template with language, length and a layout preview"></a></td><td width="50%"><a href="docs/images/settings.png"><img src="docs/images/settings.png" alt="Recommended draft with Notes only and seven-day retention"></a></td></tr>
+<tr><td width="50%"><a href="docs/images/templates.png"><img src="docs/images/templates.png" alt="Note template with length controls and a layout preview"></a></td><td width="50%"><a href="docs/images/settings.png"><img src="docs/images/settings.png" alt="Recommended draft with Notes only and seven-day retention"></a></td></tr>
 <tr><td><strong>Choose what goes into a note.</strong> Start with six templates and add up to four custom sections.</td><td><strong>Choose what leaves the room.</strong> The seven-day rule shown here is a suggested draft. It takes effect only after confirmation.</td></tr>
 </table>
 

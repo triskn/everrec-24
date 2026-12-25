@@ -185,7 +185,7 @@ def document(row, name, files):
             if cut:
                 excerpt.sort(key=lambda x: x[0])
                 text = " ".join(line for _, line in excerpt[:2])
-                heading = " ".join(excerpt[0][1].split()).rstrip(".。") if excerpt else ""
+                heading = " ".join(excerpt[0][1].split()).rstrip(".") if excerpt else ""
                 if len(heading) > 86:
                     heading = heading[:85].rstrip() + "…"
                 title = (heading + " · " if heading else "") + clock(a / 1000)
@@ -267,15 +267,13 @@ ENDED = re.compile(
     r"\b(?:closed|concluded|ended|finished|adjourned|wrapped up) (?:the |our |their |its )?"
     r"(?:meeting|session|interview|call|appointment)\b|"
     r"\b(?:meeting|session|interview|call|appointment) (?:was |has )?"
-    r"(?:closed|concluded|ended|adjourned|over)\b|"
-    r"(?:会议|面试|会谈|通话)(?:正式|已经|已)?结束|散会",
+    r"(?:closed|concluded|ended|adjourned|over)\b",
     re.I,
 )
 NEW_SESSION = re.compile(
     r"\b(?:began|opened|started|kicked off|begins|starts) (?:a |the |another )?"
     r"(?:new |next |different |separate |second |another )"
-    r"(?:meeting|session|interview|call|appointment)\b|"
-    r"(?:开始|进入|开启)(?:了)?(?:新一场|新的|下一场|另一场|第二场)(?:会议|面试|会谈|通话)",
+    r"(?:meeting|session|interview|call|appointment)\b",
     re.I,
 )
 

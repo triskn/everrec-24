@@ -282,17 +282,17 @@ def search(db, policy, q, now, v, encode=None):
     )
     if period == "all":
         for rx, name in [
-            ("上周|上星期|last week", "last"),
-            ("本周|这周|this week", "week"),
-            ("今天|today", "today"),
+            ("last week", "last"),
+            ("this week", "week"),
+            ("today", "today"),
         ]:
             if re.search(rx, query, re.I):
                 period = name
                 break
     if kind == "all":
-        if re.search(r"行动项|待办|谁负责|action items?|assigned to", query, re.I):
+        if re.search(r"action items?|assigned to", query, re.I):
             kind = "todos"
-        elif re.search(r"决策|决定|\bdecisions?\b", query, re.I):
+        elif re.search(r"\bdecisions?\b", query, re.I):
             kind = "decisions"
     rows = eligible(db, policy)
     with index() as cx:

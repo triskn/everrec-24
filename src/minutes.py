@@ -116,8 +116,7 @@ def minutes(db, d, rows, call):
     template = rev["template"]
 
     def finish(result):
-        if template["language"] == "en":
-            recover_deadlines(result, rows)
+        recover_deadlines(result, rows)
         result["policy"] = dict(
             name=template["name"],
             version=rev["version"],
@@ -190,7 +189,6 @@ def finalize(db, d, rows, call):
         "[Audio](meeting.wav) · [Transcript](transcript.txt)",
     ]
     policy = m["policy"]
-    zh = policy["language"] == "zh"
     doc.extend(
         [
             "",
@@ -205,14 +203,14 @@ def finalize(db, d, rows, call):
         ]
     )
     groups = [
-        ("decisions", "决策" if zh else "Decisions", m["decisions"]),
-        ("todos", "行动项" if zh else "Actions", m["todos"]),
+        ("decisions", "Decisions", m["decisions"]),
+        ("todos", "Actions", m["todos"]),
     ]
     groups.extend(("extra", s["label"], s["items"]) for s in m["sections"])
     for cat, h, items in groups:
         doc.extend(["", "## " + md(h), ""])
         if not items:
-            doc.append("未提及" if zh else "None noted.")
+            doc.append("None noted.")
         for x in items:
             ref = ", ".join(clock(rows[j - 1]["start"]) for j in x["refs"]) or "Check source"
             doc.append(

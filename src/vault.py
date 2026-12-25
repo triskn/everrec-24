@@ -23,49 +23,37 @@ STOP = set(
 )
 VOCAB = {
     "budget": (
-        "预算",
-        "费用",
-        "花多少钱",
-        "金额",
-        "成本",
-        "经费",
-        "报销",
         "budget",
         "costs",
         "cost",
     ),
-    "travel": ("差旅", "出差", "travel"),
-    "location": ("地点", "城市", "选址", "场地", "venue", "location", "where"),
-    "invitations": ("邀请", "邀请函", "invitations", "invite"),
-    "email": ("邮件", "发信", "email"),
-    "approve": ("审批", "批准", "approval", "approve", "approved"),
-    "microphone": ("麦克风", "话筒", "microphones", "microphone"),
-    "delivery": ("交付", "发货", "送达", "delivery", "deliver"),
-    "network": ("网络", "network"),
-    "london": ("伦敦", "london"),
-    "mumbai": ("孟买", "mumbai"),
-    "manchester": ("曼彻斯特", "曼城", "manchester"),
-    "boston": ("波士顿", "boston"),
-    "seattle": ("西雅图", "seattle"),
-    "workshop": ("研讨会", "workshop"),
-    "pilot": ("试点", "pilot"),
-    "time": ("日期", "期限", "截止", "deadline"),
-    "room": ("房间", "会场", "room"),
-    "recording": ("录音", "录像", "视频", "recording", "video"),
-    "friday": ("星期五", "周五", "friday"),
+    "travel": ("travel",),
+    "location": ("venue", "location", "where"),
+    "invitations": ("invitations", "invite"),
+    "email": ("email",),
+    "approve": ("approval", "approve", "approved"),
+    "microphone": ("microphones", "microphone"),
+    "delivery": ("delivery", "deliver"),
+    "network": ("network",),
+    "london": ("london",),
+    "mumbai": ("mumbai",),
+    "manchester": ("manchester",),
+    "boston": ("boston",),
+    "seattle": ("seattle",),
+    "workshop": ("workshop",),
+    "pilot": ("pilot",),
+    "time": ("deadline",),
+    "room": ("room",),
+    "recording": ("recording", "video"),
+    "friday": ("friday",),
 }
 
 
 def terms(text):
     s = text.casefold()
     tokens = set(re.findall(r"[a-z0-9]{2,}", s)) - STOP
-    for seq in re.findall(r"[\u3400-\u9fff]+", s):
-        if len(seq) == 1:
-            tokens.add(seq)
-        else:
-            tokens.update(seq[i : i + 2] for i in range(len(seq) - 1))
     for key, aliases in VOCAB.items():
-        if any((alias in s if not alias.isascii() else alias in tokens) for alias in aliases):
+        if any(alias in tokens for alias in aliases):
             tokens.add("tag" + key)
     return sorted(tokens)
 
@@ -134,8 +122,8 @@ def evidence(row, access, kind):
         )
 
     if kind in ("all", "overview"):
-        yield part("overview", "摘要", m["summary"], [])
-    for key, label in [("decisions", "决策"), ("todos", "行动项")]:
+        yield part("overview", "Summary", m["summary"], [])
+    for key, label in [("decisions", "Decisions"), ("todos", "Action items")]:
         if kind not in ("all", key):
             continue
         for x in m.get(key, []):
@@ -152,7 +140,7 @@ def evidence(row, access, kind):
                 yield part("section", section["label"], x["text"], x.get("refs", []), x)
     if kind in ("all", "quotes"):
         for x in lines:
-            yield part("quotes", "原话 · " + x["speaker"], x["text"], [x["id"]], x)
+            yield part("quotes", "Transcript · " + x["speaker"], x["text"], [x["id"]], x)
 
 
 def search(db, policy, q, now, encode=None, report=None):
@@ -169,49 +157,29 @@ def search(db, policy, q, now, encode=None, report=None):
     if mode == "ask":
         check(bool(query), "empty")
     if period == "all":
-        if re.search(r"上周|上星期|last week", query, re.I):
+        if re.search(r"last week", query, re.I):
             period = "last"
-        elif re.search(r"这周|本周|this week", query, re.I):
+        elif re.search(r"this week", query, re.I):
             period = "week"
-        elif re.search(r"今天|today", query, re.I):
+        elif re.search(r"today", query, re.I):
             period = "today"
     if kind == "all" and re.search(
-        r"谁负责|负责人|行动项|待办|哪些任务|待完成|任务分配|action items?|tasks?|assigned to",
+        r"action items?|tasks?|assigned to",
         query,
         re.I,
     ):
         kind = "todos"
-    elif kind == "all" and re.search(r"决策|决定|decisions?", query, re.I):
+    elif kind == "all" and re.search(r"decisions?", query, re.I):
         kind = "decisions"
     words = terms(
         re.sub(
-            r"上周|上星期|本周|这周|今天|有哪些|哪些|做了什么|做了|有什么|谁负责|负责人|行动项|待办|任务分配|待完成|任务|决定了什么|决定|决策|会议|请列出|列出|所有|做出|作出|了什么|情况|action items?|decisions?|tasks?|assigned to|today",
+            r"action items?|decisions?|tasks?|assigned to|today",
             " ",
             query,
             flags=re.I,
         )
     )
-    words = [
-        w
-        for w in words
-        if len(w) > 1
-        and w
-        not in (
-            "什么",
-            "多少",
-            "如何",
-            "谁的",
-            "相关",
-            "内容",
-            "负责",
-            "情况",
-            "是什",
-            "么呢",
-            "了吗",
-            "进展",
-            "包括",
-        )
-    ]
+    words = [w for w in words if len(w) > 1]
     strategy = q.get("strategy", "keyword")
     check(strategy in semantic.MODES, "strategy")
     # Opening a page after an edit should not read every transcript and note.
